@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repo": "LeftAndBlue/plume-themes",
   "galleryUrl": "https://leftandblue.github.io/plume-themes/",
-  "generatedAt": "2026-12-20T13:05:08.393Z",
+  "generatedAt": "2026-12-20T13:12:32.720Z",
   "themes": [
     {
       "id": "academic-serif",
@@ -41,10 +41,13 @@
         "codeText": "#1d4e89",
         "quoteBar": "#1d4e89",
         "quoteBg": "#f7f8fa",
+        "markBg": "#fff0a6",
         "synKeyword": "#1d4e89",
         "synFunc": "#2c5282",
         "synString": "#2b6cb0",
-        "synComment": "#7d8590"
+        "synComment": "#7d8590",
+        "serif": true,
+        "h1Align": "center"
       }
     },
     {
@@ -84,10 +87,13 @@
         "codeText": "#8839ef",
         "quoteBar": "#7287fd",
         "quoteBg": "#e6e9ef",
+        "markBg": "rgba(223, 142, 29, 0.24)",
         "synKeyword": "#8839ef",
         "synFunc": "#1e66f5",
         "synString": "#40a02b",
-        "synComment": "#8c8fa1"
+        "synComment": "#8c8fa1",
+        "serif": false,
+        "h1Align": "left"
       }
     },
     {
@@ -127,10 +133,13 @@
         "codeText": "#f57d26",
         "quoteBar": "#8da101",
         "quoteBg": "#f7f3df",
+        "markBg": "rgba(223, 160, 0, 0.24)",
         "synKeyword": "#f85552",
         "synFunc": "#8da101",
         "synString": "#35a77c",
-        "synComment": "#939f91"
+        "synComment": "#939f91",
+        "serif": false,
+        "h1Align": "left"
       }
     },
     {
@@ -170,10 +179,13 @@
         "codeText": "#8c2f23",
         "quoteBar": "#a63a2b",
         "quoteBg": "#f2ede4",
+        "markBg": "rgba(212, 165, 82, 0.26)",
         "synKeyword": "#a63a2b",
         "synFunc": "#3f5c6e",
         "synString": "#4b6b4f",
-        "synComment": "#91887c"
+        "synComment": "#91887c",
+        "serif": true,
+        "h1Align": "left"
       }
     },
     {
@@ -213,10 +225,13 @@
         "codeText": "#eb5757",
         "quoteBar": "#37352f",
         "quoteBg": "#fafaf8",
+        "markBg": "#fbf3db",
         "synKeyword": "#9065b0",
         "synFunc": "#337ea9",
         "synString": "#448361",
-        "synComment": "#9b9a97"
+        "synComment": "#9b9a97",
+        "serif": false,
+        "h1Align": "left"
       }
     },
     {
@@ -256,10 +271,13 @@
         "codeText": "#b4637a",
         "quoteBar": "#d7827e",
         "quoteBg": "#f6efe7",
+        "markBg": "rgba(234, 157, 52, 0.24)",
         "synKeyword": "#286983",
         "synFunc": "#d7827e",
         "synString": "#56949f",
-        "synComment": "#9893a5"
+        "synComment": "#9893a5",
+        "serif": true,
+        "h1Align": "left"
       }
     },
     {
@@ -299,10 +317,13 @@
         "codeText": "#067a52",
         "quoteBar": "#07a36d",
         "quoteBg": "#f4faf7",
+        "markBg": "rgba(7, 163, 109, 0.18)",
         "synKeyword": "#057a55",
         "synFunc": "#0e7490",
         "synString": "#15803d",
-        "synComment": "#8aa096"
+        "synComment": "#8aa096",
+        "serif": false,
+        "h1Align": "left"
       }
     },
     {
@@ -342,10 +363,13 @@
         "codeText": "#f38ba8",
         "quoteBar": "#cba6f7",
         "quoteBg": "#181825",
+        "markBg": "rgba(249, 226, 175, 0.26)",
         "synKeyword": "#cba6f7",
         "synFunc": "#89b4fa",
         "synString": "#a6e3a1",
-        "synComment": "#6c7086"
+        "synComment": "#6c7086",
+        "serif": false,
+        "h1Align": "left"
       }
     },
     {
@@ -385,10 +409,13 @@
         "codeText": "#f472b6",
         "quoteBar": "#22d3ee",
         "quoteBg": "#121822",
+        "markBg": "rgba(244, 114, 182, 0.26)",
         "synKeyword": "#f472b6",
         "synFunc": "#22d3ee",
         "synString": "#4ade80",
-        "synComment": "#5b6d85"
+        "synComment": "#5b6d85",
+        "serif": false,
+        "h1Align": "left"
       }
     },
     {
@@ -428,10 +455,13 @@
         "codeText": "#50fa7b",
         "quoteBar": "#bd93f9",
         "quoteBg": "#222430",
+        "markBg": "rgba(241, 250, 140, 0.28)",
         "synKeyword": "#ff79c6",
         "synFunc": "#50fa7b",
         "synString": "#f1fa8c",
-        "synComment": "#6272a4"
+        "synComment": "#6272a4",
+        "serif": false,
+        "h1Align": "left"
       }
     },
     {
@@ -471,10 +501,13 @@
         "codeText": "#e69875",
         "quoteBar": "#a7c080",
         "quoteBg": "#293136",
+        "markBg": "rgba(219, 188, 127, 0.28)",
         "synKeyword": "#e67e80",
         "synFunc": "#a7c080",
         "synString": "#83c092",
-        "synComment": "#859289"
+        "synComment": "#859289",
+        "serif": false,
+        "h1Align": "left"
       }
     },
     {
@@ -514,10 +547,13 @@
         "codeText": "#fe8019",
         "quoteBar": "#d79921",
         "quoteBg": "#232322",
+        "markBg": "rgba(250, 189, 47, 0.28)",
         "synKeyword": "#fb4934",
         "synFunc": "#b8bb26",
         "synString": "#b8bb26",
-        "synComment": "#928374"
+        "synComment": "#928374",
+        "serif": false,
+        "h1Align": "left"
       }
     },
     {
@@ -557,10 +593,13 @@
         "codeText": "#ebbcba",
         "quoteBar": "#ebbcba",
         "quoteBg": "#1d1b2b",
+        "markBg": "rgba(246, 193, 119, 0.26)",
         "synKeyword": "#31748f",
         "synFunc": "#ebbcba",
         "synString": "#9ccfd8",
-        "synComment": "#6e6a86"
+        "synComment": "#6e6a86",
+        "serif": false,
+        "h1Align": "left"
       }
     },
     {
@@ -600,10 +639,13 @@
         "codeText": "#ff9e64",
         "quoteBar": "#7aa2f7",
         "quoteBg": "#161722",
+        "markBg": "rgba(224, 175, 104, 0.28)",
         "synKeyword": "#bb9af7",
         "synFunc": "#7aa2f7",
         "synString": "#9ece6a",
-        "synComment": "#565f89"
+        "synComment": "#565f89",
+        "serif": false,
+        "h1Align": "left"
       }
     }
   ]

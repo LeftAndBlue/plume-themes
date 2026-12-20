@@ -211,10 +211,13 @@ export function loadAndValidateThemes(dir = THEMES_DIR) {
         codeText: vars['--code-text'] || vars['--accent'],
         quoteBar: vars['--quote-bar'] || vars['--accent'],
         quoteBg: vars['--quote-bg'] || vars['--bg-soft'] || vars['--bg'],
+        markBg: vars['--mark-bg'] || 'rgba(255, 226, 120, 0.35)',
         synKeyword: vars['--syn-keyword'],
         synFunc: vars['--syn-func'] || vars['--accent'],
         synString: vars['--syn-string'] || vars['--text'],
         synComment: vars['--syn-comment'] || vars['--text-muted'] || vars['--text'],
+        serif: String(vars['--font-body'] || '').includes('serif'),
+        h1Align: vars['--h1-align'] === 'center' ? 'center' : 'left',
       },
       // Warn sanity if dark mismatch? Keep non-blocking
       _computedDark: isDarkHexOrDefault(bg, dark),
