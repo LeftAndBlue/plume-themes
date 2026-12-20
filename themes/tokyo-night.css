@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Tokyo Night（东京之夜）
+ * name-en: Tokyo Night
+ * author: Plume Team
+ * version: 1.0.0
+ * base: night
+ * dark: true
+ * tags: dark, coding, cool
+ * description: 灵感源自东京雨夜灯光的深靛蓝色调，层次通透、代码可读性极高。
+ * description-en: Crisp indigo night palette inspired by Tokyo neon lights with ultra-clear code contrast.
+ * license: MIT
+ */
+:root[data-theme="tokyo-night"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-body);
+  --h1-align: left;
+
+  --bg: #1a1b26;
+  --bg-soft: #16161e;
+  --chrome-bg: #13141c;
+  --chrome-hover: #1f2335;
+  --chrome-active: #292e42;
+  --chrome-border: #292e42;
+
+  --text: #c0caf5;
+  --text-muted: #9aa5ce;
+  --text-faint: #565f89;
+  --heading: #dbe3ff;
+  --strong: #ffffff;
+
+  --border: #292e42;
+  --border-strong: #3b4261;
+  --hover-bg: #222638;
+  --active-bg: #292e42;
+
+  --accent: #7aa2f7;
+  --accent-soft: rgba(122, 162, 247, 0.16);
+  --accent-underline: rgba(122, 162, 247, 0.42);
+
+  --sel-bg: rgba(122, 162, 247, 0.25);
+  --caret: #c0caf5;
+  --match-bg: rgba(224, 175, 104, 0.22);
+  --match-border: #e0af68;
+  --match-bg-strong: rgba(224, 175, 104, 0.36);
+
+  --code-bg: #16161e;
+  --code-text: #ff9e64;
+  --code-border: #292e42;
+  --chip-bg: #24283b;
+
+  --quote-bar: #7aa2f7;
+  --quote-text: #a9b1d6;
+  --quote-bg: #161722;
+
+  --table-head-bg: #202333;
+  --table-zebra: #191a24;
+  --checkbox-border: #414868;
+
+  --panel-bg: #1a1b26;
+  --btn-bg: #24283b;
+  --scrollbar: #3b4261;
+  --scrollbar-hover: #565f89;
+
+  --mark-bg: rgba(224, 175, 104, 0.28);
+  --danger: #f7768e;
+  --danger-soft: rgba(247, 118, 142, 0.16);
+
+  --syn-keyword: #bb9af7;
+  --syn-name: #c0caf5;
+  --syn-func: #7aa2f7;
+  --syn-const: #ff9e64;
+  --syn-type: #2ac3de;
+  --syn-op: #89ddff;
+  --syn-comment: #565f89;
+  --syn-string: #9ece6a;
+  --syn-invalid: #f7768e;
+}

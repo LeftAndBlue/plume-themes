@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Catppuccin Latte（猫布奇诺·拿铁）
+ * name-en: Catppuccin Latte
+ * author: Plume Team
+ * version: 1.0.0
+ * base: white
+ * dark: false
+ * tags: light, pastel, coding
+ * description: 经典 Catppuccin 拿铁配色，奶油浅底配柔和薰衣草蓝与清晰语法高亮。
+ * description-en: Classic Catppuccin Latte palette with soft creamy paper and balanced pastel syntax highlighting.
+ * license: MIT
+ */
+:root[data-theme="catppuccin-latte"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-body);
+  --h1-align: left;
+
+  --bg: #eff1f5;
+  --bg-soft: #e6e9ef;
+  --chrome-bg: #dce0e8;
+  --chrome-hover: #ccd0da;
+  --chrome-active: #bcc0cc;
+  --chrome-border: #ccd0da;
+
+  --text: #4c4f69;
+  --text-muted: #5c5f77;
+  --text-faint: #8c8fa1;
+  --heading: #303446;
+  --strong: #1e2030;
+
+  --border: #ccd0da;
+  --border-strong: #bcc0cc;
+  --hover-bg: #e6e9ef;
+  --active-bg: #dce0e8;
+
+  --accent: #1e66f5;
+  --accent-soft: rgba(30, 102, 245, 0.12);
+  --accent-underline: rgba(30, 102, 245, 0.38);
+
+  --sel-bg: rgba(114, 135, 253, 0.22);
+  --caret: #dc8a78;
+  --match-bg: rgba(223, 142, 29, 0.22);
+  --match-border: #df8e1d;
+  --match-bg-strong: rgba(223, 142, 29, 0.38);
+
+  --code-bg: #e6e9ef;
+  --code-text: #8839ef;
+  --code-border: #ccd0da;
+  --chip-bg: #dce0e8;
+
+  --quote-bar: #7287fd;
+  --quote-text: #5c5f77;
+  --quote-bg: #e6e9ef;
+
+  --table-head-bg: #e6e9ef;
+  --table-zebra: #eaedf3;
+  --checkbox-border: #9ca0b0;
+
+  --panel-bg: #eff1f5;
+  --btn-bg: #e6e9ef;
+  --scrollbar: #bcc0cc;
+  --scrollbar-hover: #9ca0b0;
+
+  --mark-bg: rgba(223, 142, 29, 0.24);
+  --danger: #d20f39;
+  --danger-soft: rgba(210, 15, 57, 0.1);
+
+  --syn-keyword: #8839ef;
+  --syn-name: #4c4f69;
+  --syn-func: #1e66f5;
+  --syn-const: #fe640b;
+  --syn-type: #df8e1d;
+  --syn-op: #04a5e5;
+  --syn-comment: #8c8fa1;
+  --syn-string: #40a02b;
+  --syn-invalid: #d20f39;
+}

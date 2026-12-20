@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Gruvbox Dark（复古暖暗）
+ * name-en: Gruvbox Dark
+ * author: Plume Team
+ * version: 1.0.0
+ * base: night
+ * dark: true
+ * tags: dark, warm, retro
+ * description: 经典复古暖炭黑配色，琥珀黄与苔藓绿搭配，深夜写作不刺眼。
+ * description-en: Classic retro groove dark theme with warm charcoal paper, amber, and sage highlights.
+ * license: MIT
+ */
+:root[data-theme="gruvbox-dark"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-body);
+  --h1-align: left;
+
+  --bg: #282828;
+  --bg-soft: #1d2021;
+  --chrome-bg: #1d2021;
+  --chrome-hover: #32302f;
+  --chrome-active: #3c3836;
+  --chrome-border: #3c3836;
+
+  --text: #ebdbb2;
+  --text-muted: #bdae93;
+  --text-faint: #928374;
+  --heading: #fbf1c7;
+  --strong: #ffffff;
+
+  --border: #3c3836;
+  --border-strong: #504945;
+  --hover-bg: #32302f;
+  --active-bg: #3c3836;
+
+  --accent: #fabd2f;
+  --accent-soft: rgba(250, 189, 47, 0.16);
+  --accent-underline: rgba(250, 189, 47, 0.42);
+
+  --sel-bg: rgba(250, 189, 47, 0.22);
+  --caret: #ebdbb2;
+  --match-bg: rgba(215, 153, 33, 0.26);
+  --match-border: #fabd2f;
+  --match-bg-strong: rgba(250, 189, 47, 0.38);
+
+  --code-bg: #1d2021;
+  --code-text: #fe8019;
+  --code-border: #3c3836;
+  --chip-bg: #3c3836;
+
+  --quote-bar: #d79921;
+  --quote-text: #d5c4a1;
+  --quote-bg: #232322;
+
+  --table-head-bg: #32302f;
+  --table-zebra: #262524;
+  --checkbox-border: #665c54;
+
+  --panel-bg: #282828;
+  --btn-bg: #3c3836;
+  --scrollbar: #504945;
+  --scrollbar-hover: #665c54;
+
+  --mark-bg: rgba(250, 189, 47, 0.28);
+  --danger: #fb4934;
+  --danger-soft: rgba(251, 73, 52, 0.18);
+
+  --syn-keyword: #fb4934;
+  --syn-name: #ebdbb2;
+  --syn-func: #b8bb26;
+  --syn-const: #d3869b;
+  --syn-type: #fabd2f;
+  --syn-op: #8ec07c;
+  --syn-comment: #928374;
+  --syn-string: #b8bb26;
+  --syn-invalid: #fb4934;
+}

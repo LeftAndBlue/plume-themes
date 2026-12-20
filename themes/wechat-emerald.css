@@ -1,0 +1,83 @@
+/* @plume-theme
+ * name: WeChat Emerald（青翠公众号）
+ * name-en: WeChat Emerald
+ * author: Plume Team
+ * version: 1.0.0
+ * base: white
+ * dark: false
+ * tags: light, wechat, fresh
+ * description: 清新明亮的青翠绿排版主题，适合技术专栏、公众号文章创作与导出。
+ * description-en: Fresh emerald editorial theme crafted for blog posts, newsletters, and WeChat publishing.
+ * license: MIT
+ */
+:root[data-theme="wechat-emerald"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --h1-align: left;
+
+  --bg: #ffffff;
+  --bg-soft: #f4faf7;
+  --chrome-bg: #eef7f2;
+  --chrome-hover: #dfeee6;
+  --chrome-active: #d1e6da;
+  --chrome-border: #d4e6dc;
+
+  --text: #2c3a34;
+  --text-muted: #586f65;
+  --text-faint: #8aa096;
+  --heading: #0e5a40;
+  --strong: #0a3f2d;
+
+  --border: #dcebe3;
+  --border-strong: #c1dacf;
+  --hover-bg: #eef7f2;
+  --active-bg: #e1f0e8;
+
+  --accent: #07a36d;
+  --accent-soft: rgba(7, 163, 109, 0.12);
+  --accent-underline: rgba(7, 163, 109, 0.4);
+
+  --sel-bg: rgba(7, 163, 109, 0.18);
+  --caret: #07a36d;
+  --match-bg: #fef3b4;
+  --match-border: #e0bf47;
+  --match-bg-strong: #ffe577;
+
+  --code-bg: #f3f9f6;
+  --code-text: #067a52;
+  --code-border: #d9ebe2;
+  --chip-bg: #e8f4ee;
+
+  --quote-bar: #07a36d;
+  --quote-text: #456155;
+  --quote-bg: #f4faf7;
+
+  --table-head-bg: #eaf5ef;
+  --table-zebra: #f8fcfa;
+  --checkbox-border: #9bc0af;
+
+  --panel-bg: #ffffff;
+  --btn-bg: #f0f8f4;
+  --scrollbar: #c7ddd2;
+  --scrollbar-hover: #a6c9b8;
+
+  --mark-bg: rgba(7, 163, 109, 0.18);
+  --danger: #d64545;
+  --danger-soft: #fdeeee;
+
+  --syn-keyword: #057a55;
+  --syn-name: #2c3a34;
+  --syn-func: #0e7490;
+  --syn-const: #b45309;
+  --syn-type: #7c3aed;
+  --syn-op: #0d9488;
+  --syn-comment: #8aa096;
+  --syn-string: #15803d;
+  --syn-invalid: #d64545;
+}
+
+/* @plume-custom-css */
+:root[data-theme="wechat-emerald"] .cm-heading-2 {
+  padding-left: 0.55em;
+  border-left: 4px solid #07a36d;
+}

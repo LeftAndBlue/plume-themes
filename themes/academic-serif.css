@@ -1,0 +1,88 @@
+/* @plume-theme
+ * name: Academic Paper（学术论文）
+ * name-en: Academic Paper
+ * author: Plume Team
+ * version: 1.0.0
+ * base: white
+ * dark: false
+ * tags: light, serif, academic
+ * description: 严谨典雅的学术论文排版风格，居中衬线大标题与沉稳深海蓝重点色。
+ * description-en: Classic academic journal styling with centered serif title and crisp slate-blue highlights.
+ * license: MIT
+ */
+:root[data-theme="academic-serif"] {
+  --font-body: var(--font-serif);
+  --font-heading: var(--font-serif);
+  --h1-align: center;
+
+  --bg: #fefefe;
+  --bg-soft: #f5f6f8;
+  --chrome-bg: #eef0f3;
+  --chrome-hover: #e2e5ea;
+  --chrome-active: #d7dbe2;
+  --chrome-border: #d8dce3;
+
+  --text: #1f242c;
+  --text-muted: #525b68;
+  --text-faint: #848d99;
+  --heading: #101620;
+  --strong: #000000;
+
+  --border: #d8dce3;
+  --border-strong: #bcc3ce;
+  --hover-bg: #f1f3f6;
+  --active-bg: #e6e9ef;
+
+  --accent: #1d4e89;
+  --accent-soft: rgba(29, 78, 137, 0.1);
+  --accent-underline: rgba(29, 78, 137, 0.38);
+
+  --sel-bg: rgba(29, 78, 137, 0.16);
+  --caret: #1d4e89;
+  --match-bg: #fff2b2;
+  --match-border: #d8b547;
+  --match-bg-strong: #ffe27a;
+
+  --code-bg: #f4f5f7;
+  --code-text: #1d4e89;
+  --code-border: #dfe3e9;
+  --chip-bg: #eef0f3;
+
+  --quote-bar: #1d4e89;
+  --quote-text: #454f5d;
+  --quote-bg: #f7f8fa;
+
+  --table-head-bg: #f0f2f6;
+  --table-zebra: #fafbfc;
+  --checkbox-border: #9da6b4;
+
+  --panel-bg: #fefefe;
+  --btn-bg: #f3f5f8;
+  --scrollbar: #d0d5dd;
+  --scrollbar-hover: #b4bcc8;
+
+  --mark-bg: #fff0a6;
+  --danger: #a61c1c;
+  --danger-soft: #fcecec;
+
+  --syn-keyword: #1d4e89;
+  --syn-name: #1f242c;
+  --syn-func: #2c5282;
+  --syn-const: #8b4513;
+  --syn-type: #0f625c;
+  --syn-op: #4a5568;
+  --syn-comment: #7d8590;
+  --syn-string: #2b6cb0;
+  --syn-invalid: #a61c1c;
+}
+
+/* @plume-custom-css */
+:root[data-theme="academic-serif"] .cm-heading-1 {
+  letter-spacing: 0.02em;
+  border-bottom: 1.5px solid #1d4e89;
+  padding-bottom: 0.3em;
+}
+:root[data-theme="academic-serif"] .cm-heading-2 {
+  border-bottom: 1px solid #d8dce3;
+  padding-bottom: 0.2em;
+}

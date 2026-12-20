@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Rosé Pine Dawn（玫瑰松·晨曦）
+ * name-en: Rosé Pine Dawn
+ * author: Plume Team
+ * version: 1.0.0
+ * base: white
+ * dark: false
+ * tags: light, warm, writing
+ * description: 柔和温暖的晨曦米白与玫瑰松木调，低刺激适合长时间写作。
+ * description-en: Warm dawn parchment with muted rose and pine accents designed for calm long-form writing.
+ * license: MIT
+ */
+:root[data-theme="rose-pine-dawn"] {
+  --font-body: var(--font-serif);
+  --font-heading: var(--font-body);
+  --h1-align: left;
+
+  --bg: #faf4ed;
+  --bg-soft: #fffaf3;
+  --chrome-bg: #f2e9e1;
+  --chrome-hover: #e7ddd4;
+  --chrome-active: #dfd4ca;
+  --chrome-border: #dfdad9;
+
+  --text: #575279;
+  --text-muted: #797593;
+  --text-faint: #9893a5;
+  --heading: #3b3556;
+  --strong: #2d2846;
+
+  --border: #dfdad9;
+  --border-strong: #cecacd;
+  --hover-bg: #f2e9e1;
+  --active-bg: #ebe2da;
+
+  --accent: #907aa9;
+  --accent-soft: rgba(144, 122, 169, 0.14);
+  --accent-underline: rgba(144, 122, 169, 0.42);
+
+  --sel-bg: rgba(223, 218, 217, 0.65);
+  --caret: #d7827e;
+  --match-bg: rgba(234, 157, 52, 0.2);
+  --match-border: #ea9d34;
+  --match-bg-strong: rgba(234, 157, 52, 0.36);
+
+  --code-bg: #f2e9e1;
+  --code-text: #b4637a;
+  --code-border: #dfdad9;
+  --chip-bg: #f2e9e1;
+
+  --quote-bar: #d7827e;
+  --quote-text: #6e6a86;
+  --quote-bg: #f6efe7;
+
+  --table-head-bg: #f2e9e1;
+  --table-zebra: #f7f1ea;
+  --checkbox-border: #9893a5;
+
+  --panel-bg: #fffaf3;
+  --btn-bg: #f2e9e1;
+  --scrollbar: #d4c9c0;
+  --scrollbar-hover: #b8aba0;
+
+  --mark-bg: rgba(234, 157, 52, 0.24);
+  --danger: #b4637a;
+  --danger-soft: rgba(180, 99, 122, 0.12);
+
+  --syn-keyword: #286983;
+  --syn-name: #575279;
+  --syn-func: #d7827e;
+  --syn-const: #ea9d34;
+  --syn-type: #907aa9;
+  --syn-op: #56949f;
+  --syn-comment: #9893a5;
+  --syn-string: #56949f;
+  --syn-invalid: #b4637a;
+}

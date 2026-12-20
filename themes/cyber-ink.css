@@ -1,0 +1,84 @@
+/* @plume-theme
+ * name: Cyber Ink（赛博墨夜）
+ * name-en: Cyber Ink
+ * author: Plume Team
+ * version: 1.0.0
+ * base: night
+ * dark: true
+ * tags: dark, coding, vibrant
+ * description: 深邃曜石黑底色配电光青与洋红细节，极客向高对比度创作主题。
+ * description-en: Deep obsidian dark theme accented with crisp electric cyan and magenta for high-contrast focus.
+ * license: MIT
+ */
+:root[data-theme="cyber-ink"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --h1-align: left;
+
+  --bg: #0f131a;
+  --bg-soft: #0b0e14;
+  --chrome-bg: #090c11;
+  --chrome-hover: #141a24;
+  --chrome-active: #1b2330;
+  --chrome-border: #202a38;
+
+  --text: #d6e2f0;
+  --text-muted: #8ea0b8;
+  --text-faint: #526175;
+  --heading: #22d3ee;
+  --strong: #f0f9ff;
+
+  --border: #1e2836;
+  --border-strong: #2d3b50;
+  --hover-bg: #151c27;
+  --active-bg: #1c2533;
+
+  --accent: #22d3ee;
+  --accent-soft: rgba(34, 211, 238, 0.14);
+  --accent-underline: rgba(34, 211, 238, 0.45);
+
+  --sel-bg: rgba(34, 211, 238, 0.22);
+  --caret: #22d3ee;
+  --match-bg: rgba(250, 204, 21, 0.22);
+  --match-border: #facc15;
+  --match-bg-strong: rgba(250, 204, 21, 0.36);
+
+  --code-bg: #0b0f16;
+  --code-text: #f472b6;
+  --code-border: #1f2b3a;
+  --chip-bg: #17202d;
+
+  --quote-bar: #22d3ee;
+  --quote-text: #a5b8d0;
+  --quote-bg: #121822;
+
+  --table-head-bg: #151d29;
+  --table-zebra: #0d1118;
+  --checkbox-border: #3a4c66;
+
+  --panel-bg: #10151e;
+  --btn-bg: #17202d;
+  --scrollbar: #273446;
+  --scrollbar-hover: #3b4d66;
+
+  --mark-bg: rgba(244, 114, 182, 0.26);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.16);
+
+  --syn-keyword: #f472b6;
+  --syn-name: #d6e2f0;
+  --syn-func: #22d3ee;
+  --syn-const: #fb923c;
+  --syn-type: #a78bfa;
+  --syn-op: #38bdf8;
+  --syn-comment: #5b6d85;
+  --syn-string: #4ade80;
+  --syn-invalid: #fb7185;
+}
+
+/* @plume-custom-css */
+:root[data-theme="cyber-ink"] .cm-heading-2 {
+  color: #e2e8f0;
+  border-left: 3px solid #22d3ee;
+  padding-left: 0.55em;
+}

@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Catppuccin Mocha（猫布奇诺·摩卡）
+ * name-en: Catppuccin Mocha
+ * author: Plume Team
+ * version: 1.0.0
+ * base: night
+ * dark: true
+ * tags: dark, pastel, coding
+ * description: 备受喜爱的 Catppuccin 摩卡深色主题，柔和深灰紫底色与糖果色语法高亮。
+ * description-en: Beloved Catppuccin Mocha palette featuring velvety dark surfaces and gentle pastel syntax colors.
+ * license: MIT
+ */
+:root[data-theme="catppuccin-mocha"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-body);
+  --h1-align: left;
+
+  --bg: #1e1e2e;
+  --bg-soft: #181825;
+  --chrome-bg: #11111b;
+  --chrome-hover: #1e1e2e;
+  --chrome-active: #313244;
+  --chrome-border: #313244;
+
+  --text: #cdd6f4;
+  --text-muted: #a6adc8;
+  --text-faint: #6c7086;
+  --heading: #e4e9ff;
+  --strong: #ffffff;
+
+  --border: #313244;
+  --border-strong: #45475a;
+  --hover-bg: #262637;
+  --active-bg: #313244;
+
+  --accent: #cba6f7;
+  --accent-soft: rgba(203, 166, 247, 0.16);
+  --accent-underline: rgba(203, 166, 247, 0.42);
+
+  --sel-bg: rgba(137, 180, 250, 0.24);
+  --caret: #f5e0dc;
+  --match-bg: rgba(249, 226, 175, 0.22);
+  --match-border: #f9e2af;
+  --match-bg-strong: rgba(249, 226, 175, 0.36);
+
+  --code-bg: #181825;
+  --code-text: #f38ba8;
+  --code-border: #313244;
+  --chip-bg: #313244;
+
+  --quote-bar: #cba6f7;
+  --quote-text: #bac2de;
+  --quote-bg: #181825;
+
+  --table-head-bg: #242436;
+  --table-zebra: #1c1c2b;
+  --checkbox-border: #585b70;
+
+  --panel-bg: #1e1e2e;
+  --btn-bg: #313244;
+  --scrollbar: #45475a;
+  --scrollbar-hover: #585b70;
+
+  --mark-bg: rgba(249, 226, 175, 0.26);
+  --danger: #f38ba8;
+  --danger-soft: rgba(243, 139, 168, 0.16);
+
+  --syn-keyword: #cba6f7;
+  --syn-name: #cdd6f4;
+  --syn-func: #89b4fa;
+  --syn-const: #fab387;
+  --syn-type: #f9e2af;
+  --syn-op: #89dceb;
+  --syn-comment: #6c7086;
+  --syn-string: #a6e3a1;
+  --syn-invalid: #f38ba8;
+}

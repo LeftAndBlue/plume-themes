@@ -1,0 +1,20 @@
+{
+  "name": "plume-themes",
+  "version": "1.0.0",
+  "description": "Official & community theme gallery for Plume Markdown Editor",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LeftAndBlue/plume-themes.git"
+  },
+  "license": "MIT"
+}

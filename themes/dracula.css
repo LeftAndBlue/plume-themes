@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Dracula（德古拉）
+ * name-en: Dracula
+ * author: Plume Team
+ * version: 1.0.0
+ * base: night
+ * dark: true
+ * tags: dark, coding, vibrant
+ * description: 经典 Dracula 高对比暗色主题，紫粉与青绿点缀，充满活力与辨识度。
+ * description-en: Iconic high-contrast Dracula palette with electric purple, pink, and mint syntax accents.
+ * license: MIT
+ */
+:root[data-theme="dracula"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-body);
+  --h1-align: left;
+
+  --bg: #282a36;
+  --bg-soft: #21222c;
+  --chrome-bg: #1e1f29;
+  --chrome-hover: #2d2f3f;
+  --chrome-active: #383a4d;
+  --chrome-border: #3a3d52;
+
+  --text: #f8f8f2;
+  --text-muted: #bfc5dc;
+  --text-faint: #6272a4;
+  --heading: #bd93f9;
+  --strong: #ffffff;
+
+  --border: #3a3d52;
+  --border-strong: #4e526b;
+  --hover-bg: #323444;
+  --active-bg: #44475a;
+
+  --accent: #ff79c6;
+  --accent-soft: rgba(255, 121, 198, 0.16);
+  --accent-underline: rgba(255, 121, 198, 0.44);
+
+  --sel-bg: rgba(68, 71, 90, 0.85);
+  --caret: #f8f8f2;
+  --match-bg: rgba(241, 250, 140, 0.22);
+  --match-border: #f1fa8c;
+  --match-bg-strong: rgba(241, 250, 140, 0.36);
+
+  --code-bg: #21222c;
+  --code-text: #50fa7b;
+  --code-border: #3a3d52;
+  --chip-bg: #44475a;
+
+  --quote-bar: #bd93f9;
+  --quote-text: #d6daf0;
+  --quote-bg: #222430;
+
+  --table-head-bg: #313344;
+  --table-zebra: #252733;
+  --checkbox-border: #6272a4;
+
+  --panel-bg: #282a36;
+  --btn-bg: #44475a;
+  --scrollbar: #44475a;
+  --scrollbar-hover: #6272a4;
+
+  --mark-bg: rgba(241, 250, 140, 0.28);
+  --danger: #ff5555;
+  --danger-soft: rgba(255, 85, 85, 0.18);
+
+  --syn-keyword: #ff79c6;
+  --syn-name: #f8f8f2;
+  --syn-func: #50fa7b;
+  --syn-const: #bd93f9;
+  --syn-type: #8be9fd;
+  --syn-op: #ff79c6;
+  --syn-comment: #6272a4;
+  --syn-string: #f1fa8c;
+  --syn-invalid: #ff5555;
+}

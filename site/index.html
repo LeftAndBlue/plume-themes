@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-shell="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plume Themes — 主题展厅</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style id="live-theme-style"></style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark">P</span>
+        <span class="brand-text">Plume <strong>Themes</strong></span>
+      </a>
+      <nav class="header-actions">
+        <a class="nav-link" href="https://github.com/LeftAndBlue/plume" target="_blank" rel="noopener">Plume</a>
+        <a class="nav-link" href="https://github.com/LeftAndBlue/plume-themes/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" data-i18n="nav.submit">投稿主题</a>
+        <button type="button" id="lang-toggle" class="icon-btn" title="Switch language">EN</button>
+        <button type="button" id="shell-toggle" class="icon-btn" title="Toggle light/dark shell">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-i18n="hero.title">为 Plume 挑选一套顺手的写作皮肤</h1>
+      <p class="hero-sub" data-i18n="hero.subtitle">
+        精调的社区与官方单文件 CSS 主题库。支持在网页端实时预览与下载，也可在 Plume 客户端「主题 → 在线主题库」中一键安装与更新。
+      </p>
+      <div class="hero-meta">
+        <span class="stat-pill" id="stat-total">—</span>
+        <span class="stat-pill" id="stat-split">—</span>
+        <a class="btn btn-primary" href="https://github.com/LeftAndBlue/plume-themes" target="_blank" rel="noopener" data-i18n="hero.repo">GitHub 仓库</a>
+        <button type="button" class="btn btn-ghost" id="btn-guide" data-i18n="hero.guide">安装说明</button>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filters">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <input id="search-input" type="search" placeholder="搜索主题名称、作者或标签…" data-i18n-placeholder="filter.searchPh" />
+        </div>
+        <div class="segmented" id="mode-filter">
+          <button type="button" class="seg-btn is-active" data-mode="all" data-i18n="filter.all">全部</button>
+          <button type="button" class="seg-btn" data-mode="light" data-i18n="filter.light">浅色</button>
+          <button type="button" class="seg-btn" data-mode="dark" data-i18n="filter.dark">深色</button>
+        </div>
+        <select id="sort-select" class="select-input" aria-label="Sort themes">
+          <option value="default" data-i18n="sort.default">默认排序</option>
+          <option value="name" data-i18n="sort.name">按名称</option>
+          <option value="size" data-i18n="sort.size">按体积</option>
+        </select>
+      </div>
+      <div class="tag-bar" id="tag-bar"></div>
+    </section>
+
+    <section id="theme-grid" class="theme-grid" aria-live="polite"></section>
+    <p id="empty-state" class="empty-state" hidden data-i18n="grid.empty">没有找到匹配的主题，试试清空筛选条件。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-meta">Plume Themes · MIT License</span>
+      <span>
+        <a href="./registry.json" target="_blank" rel="noopener">registry.json</a>
+        ·
+        <a href="https://github.com/LeftAndBlue/plume-themes/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" data-i18n="footer.contribute">提交你的主题 PR</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- 实时预览弹层 -->
+  <div id="preview-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="pv-title"></h2>
+          <p id="pv-meta" class="modal-meta"></p>
+        </div>
+        <div class="modal-head-actions">
+          <button type="button" class="btn btn-sm btn-ghost" id="pv-sample-toggle">EN Sample</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="pv-copy-css" data-i18n="pv.copyCss">复制 CSS</button>
+          <a class="btn btn-sm btn-primary" id="pv-download" download data-i18n="pv.download">下载 .css</a>
+          <button type="button" class="icon-btn" id="pv-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="pv-stage" class="editor-mockup">
+          <div class="mockup-titlebar">
+            <span class="mockup-dots"><i></i><i></i><i></i></span>
+            <span class="mockup-doc">Plume-Preview.md</span>
+            <span class="mockup-badge" id="pv-mode-badge"></span>
+          </div>
+          <div class="mockup-layout">
+            <aside class="mockup-sidebar">
+              <div class="sb-section" data-i18n="pv.workspace">工作区</div>
+              <div class="sb-item is-active">Plume-Preview.md</div>
+              <div class="sb-item">Reading-Notes.md</div>
+              <div class="sb-item">Architecture.md</div>
+              <div class="sb-item">Changelog.md</div>
+            </aside>
+            <article class="mockup-editor" id="pv-article"></article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 安装说明弹层 -->
+  <div id="guide-modal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-narrow" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+      <div class="modal-head">
+        <h2 id="guide-title" data-i18n="guide.title">如何安装主题</h2>
+        <button type="button" class="icon-btn" id="guide-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body guide-content">
+        <h3 data-i18n="guide.m1Title">方法一：Plume 客户端内一键安装（推荐）</h3>
+        <ol>
+          <li data-i18n="guide.m1s1">打开 Plume，进入「主题 → 在线主题库…」（或按 Ctrl+P 搜索在线主题库）。</li>
+          <li data-i18n="guide.m1s2">点击任意主题的「预览」即可实时套用到当前编辑区。</li>
+          <li data-i18n="guide.m1s3">点击「安装」自动下载保存到主题文件夹并启用，后续有新版本会显示「更新」。</li>
+        </ol>
+        <h3 data-i18n="guide.m2Title">方法二：下载 .css 手动导入</h3>
+        <ol>
+          <li data-i18n="guide.m2s1">在任意主题卡片点击「下载 .css」。</li>
+          <li data-i18n="guide.m2s2">在 Plume 中打开「主题商店 → 导入 CSS…」选中文件，或直接放进主题目录等待自动热重载。</li>
+        </ol>
+        <div class="guide-tip">
+          <strong data-i18n="guide.mirrorTitle">自定义镜像 / 本地调试地址：</strong>
+          <code id="guide-registry-url"></code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

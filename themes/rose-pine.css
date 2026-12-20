@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Rosé Pine（玫瑰松·暗夜）
+ * name-en: Rosé Pine
+ * author: Plume Team
+ * version: 1.0.0
+ * base: night
+ * dark: true
+ * tags: dark, warm, writing
+ * description: 低饱和度暗紫松木夜色调，温润静谧，极具氛围感。
+ * description-en: Low-saturation dusky pine palette with muted rose and gold accents for serene night writing.
+ * license: MIT
+ */
+:root[data-theme="rose-pine"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-body);
+  --h1-align: left;
+
+  --bg: #191724;
+  --bg-soft: #1f1d2e;
+  --chrome-bg: #15131f;
+  --chrome-hover: #21202e;
+  --chrome-active: #2a273f;
+  --chrome-border: #2e2b42;
+
+  --text: #e0def4;
+  --text-muted: #a6a3bd;
+  --text-faint: #6e6a86;
+  --heading: #f0eefc;
+  --strong: #ffffff;
+
+  --border: #2e2b42;
+  --border-strong: #403d52;
+  --hover-bg: #232136;
+  --active-bg: #2d2a42;
+
+  --accent: #c4a7e7;
+  --accent-soft: rgba(196, 167, 231, 0.16);
+  --accent-underline: rgba(196, 167, 231, 0.42);
+
+  --sel-bg: rgba(196, 167, 231, 0.22);
+  --caret: #ebbcba;
+  --match-bg: rgba(246, 193, 119, 0.22);
+  --match-border: #f6c177;
+  --match-bg-strong: rgba(246, 193, 119, 0.36);
+
+  --code-bg: #1f1d2e;
+  --code-text: #ebbcba;
+  --code-border: #312f44;
+  --chip-bg: #26233a;
+
+  --quote-bar: #ebbcba;
+  --quote-text: #c2bfd8;
+  --quote-bg: #1d1b2b;
+
+  --table-head-bg: #222033;
+  --table-zebra: #1b1928;
+  --checkbox-border: #524f67;
+
+  --panel-bg: #1f1d2e;
+  --btn-bg: #26233a;
+  --scrollbar: #403d52;
+  --scrollbar-hover: #524f67;
+
+  --mark-bg: rgba(246, 193, 119, 0.26);
+  --danger: #eb6f92;
+  --danger-soft: rgba(235, 111, 146, 0.16);
+
+  --syn-keyword: #31748f;
+  --syn-name: #e0def4;
+  --syn-func: #ebbcba;
+  --syn-const: #f6c177;
+  --syn-type: #c4a7e7;
+  --syn-op: #9ccfd8;
+  --syn-comment: #6e6a86;
+  --syn-string: #9ccfd8;
+  --syn-invalid: #eb6f92;
+}

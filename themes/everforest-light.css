@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Everforest Light（常青森·浅）
+ * name-en: Everforest Light
+ * author: Plume Team
+ * version: 1.0.0
+ * base: white
+ * dark: false
+ * tags: light, warm, reading
+ * description: 自然森林护眼暖黄纸底，低对比度橄榄绿强调色，长文阅读极为舒适。
+ * description-en: Comfortable forest-inspired warm cream palette with soft sage accents for fatigue-free reading.
+ * license: MIT
+ */
+:root[data-theme="everforest-light"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-body);
+  --h1-align: left;
+
+  --bg: #fdf6e3;
+  --bg-soft: #f4f0d9;
+  --chrome-bg: #efebd4;
+  --chrome-hover: #e5e0c5;
+  --chrome-active: #dcd6b8;
+  --chrome-border: #d8d2b6;
+
+  --text: #5c6a72;
+  --text-muted: #708089;
+  --text-faint: #939f91;
+  --heading: #3b474d;
+  --strong: #2d353b;
+
+  --border: #e0dcc7;
+  --border-strong: #cbc6ad;
+  --hover-bg: #f4f0d9;
+  --active-bg: #eae5cc;
+
+  --accent: #8da101;
+  --accent-soft: rgba(141, 161, 1, 0.13);
+  --accent-underline: rgba(141, 161, 1, 0.42);
+
+  --sel-bg: rgba(141, 161, 1, 0.18);
+  --caret: #8da101;
+  --match-bg: rgba(223, 160, 0, 0.2);
+  --match-border: #dfa000;
+  --match-bg-strong: rgba(223, 160, 0, 0.35);
+
+  --code-bg: #f4f0d9;
+  --code-text: #f57d26;
+  --code-border: #e0dcc7;
+  --chip-bg: #efebd4;
+
+  --quote-bar: #8da101;
+  --quote-text: #65747c;
+  --quote-bg: #f7f3df;
+
+  --table-head-bg: #efebd4;
+  --table-zebra: #f8f4e2;
+  --checkbox-border: #a6b0a0;
+
+  --panel-bg: #fdf6e3;
+  --btn-bg: #f4f0d9;
+  --scrollbar: #d4cfB5;
+  --scrollbar-hover: #bab49a;
+
+  --mark-bg: rgba(223, 160, 0, 0.24);
+  --danger: #f85552;
+  --danger-soft: rgba(248, 85, 82, 0.12);
+
+  --syn-keyword: #f85552;
+  --syn-name: #5c6a72;
+  --syn-func: #8da101;
+  --syn-const: #df69ba;
+  --syn-type: #dfa000;
+  --syn-op: #f57d26;
+  --syn-comment: #939f91;
+  --syn-string: #35a77c;
+  --syn-invalid: #f85552;
+}

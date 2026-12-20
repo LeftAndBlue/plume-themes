@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Everforest Dark（常青森·深）
+ * name-en: Everforest Dark
+ * author: Plume Team
+ * version: 1.0.0
+ * base: night
+ * dark: true
+ * tags: dark, warm, reading
+ * description: 护眼苔藓深灰绿底色，柔和草绿与暖米白文字，大幅降低长时间用眼疲劳。
+ * description-en: Gentle mossy dark forest theme built to reduce eye strain during extended reading and coding.
+ * license: MIT
+ */
+:root[data-theme="everforest-dark"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-body);
+  --h1-align: left;
+
+  --bg: #2d353b;
+  --bg-soft: #272e33;
+  --chrome-bg: #232a2e;
+  --chrome-hover: #323c41;
+  --chrome-active: #3a454a;
+  --chrome-border: #3d484d;
+
+  --text: #d3c6aa;
+  --text-muted: #9da9a0;
+  --text-faint: #7a8478;
+  --heading: #e8dec8;
+  --strong: #f6eedc;
+
+  --border: #3d484d;
+  --border-strong: #4f585e;
+  --hover-bg: #343f44;
+  --active-bg: #3d484d;
+
+  --accent: #a7c080;
+  --accent-soft: rgba(167, 192, 128, 0.16);
+  --accent-underline: rgba(167, 192, 128, 0.42);
+
+  --sel-bg: rgba(167, 192, 128, 0.22);
+  --caret: #d3c6aa;
+  --match-bg: rgba(219, 188, 127, 0.24);
+  --match-border: #dbbc7f;
+  --match-bg-strong: rgba(219, 188, 127, 0.36);
+
+  --code-bg: #272e33;
+  --code-text: #e69875;
+  --code-border: #3d484d;
+  --chip-bg: #343f44;
+
+  --quote-bar: #a7c080;
+  --quote-text: #bcc0b2;
+  --quote-bg: #293136;
+
+  --table-head-bg: #343f44;
+  --table-zebra: #2a3237;
+  --checkbox-border: #5a6669;
+
+  --panel-bg: #2d353b;
+  --btn-bg: #343f44;
+  --scrollbar: #475258;
+  --scrollbar-hover: #56635f;
+
+  --mark-bg: rgba(219, 188, 127, 0.28);
+  --danger: #e67e80;
+  --danger-soft: rgba(230, 126, 128, 0.16);
+
+  --syn-keyword: #e67e80;
+  --syn-name: #d3c6aa;
+  --syn-func: #a7c080;
+  --syn-const: #d699b6;
+  --syn-type: #dbbc7f;
+  --syn-op: #e69875;
+  --syn-comment: #859289;
+  --syn-string: #83c092;
+  --syn-invalid: #e67e80;
+}

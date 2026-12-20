@@ -1,0 +1,85 @@
+/* @plume-theme
+ * name: Ink Wash（水墨宣纸）
+ * name-en: Ink Wash
+ * author: Plume Team
+ * version: 1.0.0
+ * base: white
+ * dark: false
+ * tags: light, serif, minimal
+ * description: 素雅宣纸底色与松烟墨文字，点缀印泥朱红，适合散文、随笔与读书笔记。
+ * description-en: Minimalist rice-paper tones with sumi ink typography and subtle vermilion seal accents.
+ * license: MIT
+ */
+:root[data-theme="ink-wash"] {
+  --font-body: var(--font-serif);
+  --font-heading: var(--font-serif);
+  --h1-align: left;
+
+  --bg: #f7f4ee;
+  --bg-soft: #efeae0;
+  --chrome-bg: #e8e1d5;
+  --chrome-hover: #ddd5c7;
+  --chrome-active: #d1c8b8;
+  --chrome-border: #d5ccbc;
+
+  --text: #2f2c27;
+  --text-muted: #5d574f;
+  --text-faint: #8f877b;
+  --heading: #1c1915;
+  --strong: #12100d;
+
+  --border: #ddd5c7;
+  --border-strong: #c8beae;
+  --hover-bg: #efeae0;
+  --active-bg: #e5ded2;
+
+  --accent: #a63a2b;
+  --accent-soft: rgba(166, 58, 43, 0.11);
+  --accent-underline: rgba(166, 58, 43, 0.38);
+
+  --sel-bg: rgba(166, 58, 43, 0.16);
+  --caret: #a63a2b;
+  --match-bg: rgba(201, 152, 62, 0.22);
+  --match-border: #c9983e;
+  --match-bg-strong: rgba(201, 152, 62, 0.38);
+
+  --code-bg: #ede7dc;
+  --code-text: #8c2f23;
+  --code-border: #dad1c2;
+  --chip-bg: #e8e1d5;
+
+  --quote-bar: #a63a2b;
+  --quote-text: #564f46;
+  --quote-bg: #f2ede4;
+
+  --table-head-bg: #ece6db;
+  --table-zebra: #f4f0e8;
+  --checkbox-border: #9e9588;
+
+  --panel-bg: #f7f4ee;
+  --btn-bg: #efeae0;
+  --scrollbar: #d0c7b8;
+  --scrollbar-hover: #b6ac9b;
+
+  --mark-bg: rgba(212, 165, 82, 0.26);
+  --danger: #a63a2b;
+  --danger-soft: rgba(166, 58, 43, 0.12);
+
+  --syn-keyword: #a63a2b;
+  --syn-name: #2f2c27;
+  --syn-func: #3f5c6e;
+  --syn-const: #9a6324;
+  --syn-type: #5a6e54;
+  --syn-op: #6f6559;
+  --syn-comment: #91887c;
+  --syn-string: #4b6b4f;
+  --syn-invalid: #a63a2b;
+}
+
+/* @plume-custom-css */
+:root[data-theme="ink-wash"] .cm-heading-1 {
+  letter-spacing: 0.04em;
+}
+:root[data-theme="ink-wash"] .cm-quote-line {
+  font-style: normal;
+}
