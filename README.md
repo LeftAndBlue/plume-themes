@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="site/logo.svg" alt="Plume Logo" width="84" />
+
 # Plume Themes（Plume 主题库）
 
 **Plume Markdown 编辑器的官方与社区主题库** — 同时服务于网页版主题展厅与 Plume 客户端内的一键在线主题市场。
+
+</div>
 
 - 网页版主题展厅：<https://leftandblue.github.io/plume-themes/>
 - 主仓库（Plume 编辑器）：<https://github.com/LeftAndBlue/plume>
