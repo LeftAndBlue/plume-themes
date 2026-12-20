@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repo": "LeftAndBlue/plume-themes",
   "galleryUrl": "https://leftandblue.github.io/plume-themes/",
-  "generatedAt": "2026-12-20T13:47:06.175Z",
+  "generatedAt": "2026-12-20T13:53:27.647Z",
   "themes": [
     {
       "id": "academic-serif",
@@ -74,7 +74,7 @@
       "license": "Apache-2.0",
       "cssPath": "themes/blubook.css",
       "bytes": 2593,
-      "sha256": "7394233987d51f0f4df03c8095343bce8d83aadd62be85c597658acd74922e07",
+      "sha256": "34e65551b50c9a2587879f38920906ace82cbff042cf1a3656d6d761a48ec226",
       "swatch": [
         "#ffffff",
         "#3884fe",
@@ -98,9 +98,9 @@
         "quoteBar": "#3884fe",
         "quoteBg": "#f6f9fb",
         "markBg": "rgba(248, 192, 116, 0.42)",
-        "synKeyword": "#c792ea",
-        "synFunc": "#82aaff",
-        "synString": "#c3e88d",
+        "synKeyword": "#c084fc",
+        "synFunc": "#60a5fa",
+        "synString": "#4ade80",
         "synComment": "#7f95b5",
         "serif": false,
         "h1Align": "left"

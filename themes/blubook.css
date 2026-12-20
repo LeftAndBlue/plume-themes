@@ -87,15 +87,15 @@
   --danger: #db2d20;
   --danger-soft: #fdeeee;
 
-  --syn-keyword: #c792ea;
-  --syn-name: #f8f8f2;
-  --syn-func: #82aaff;
-  --syn-const: #f78c6c;
-  --syn-type: #80cbc4;
-  --syn-op: #89ddff;
+  --syn-keyword: #c084fc;
+  --syn-name: #242a31;
+  --syn-func: #60a5fa;
+  --syn-const: #f59e0b;
+  --syn-type: #2dd4bf;
+  --syn-op: #38bdf8;
   --syn-comment: #7f95b5;
-  --syn-string: #c3e88d;
-  --syn-invalid: #ff5370;
+  --syn-string: #4ade80;
+  --syn-invalid: #f43f5e;
 }
 
 /* @plume-custom-css */
