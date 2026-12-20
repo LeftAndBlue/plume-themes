@@ -31,7 +31,10 @@
           <button type="button" class="mode-tab" data-mode="light" role="tab" aria-selected="false">浅色</button>
           <button type="button" class="mode-tab" data-mode="dark" role="tab" aria-selected="false">深色</button>
         </div>
-        <input id="search-input" class="search-input" type="search" placeholder="搜索主题…" aria-label="搜索主题" />
+        <div class="filter-right">
+          <button type="button" id="sort-toggle" class="sort-link" title="按下载量排序">最热</button>
+          <input id="search-input" class="search-input" type="search" placeholder="搜索主题…" aria-label="搜索主题" />
+        </div>
       </div>
 
       <section id="theme-grid" class="theme-grid" aria-live="polite"></section>

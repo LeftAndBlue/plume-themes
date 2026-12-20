@@ -1,3 +1,8 @@
+const JSDELIVR_CDN_BASE = 'https://cdn.jsdelivr.net/gh/LeftAndBlue/plume-themes@main';
+const JSDELIVR_STATS_URL =
+  'https://data.jsdelivr.com/v1/stats/packages/gh/LeftAndBlue/plume-themes@main/files?period=year';
+const LOCAL_DOWNLOADS_KEY = 'plumeThemes.localDownloads.v1';
+
 const SAMPLE_HTML = `
   <h1 class="cm-heading-1">春夜随笔与写作排版</h1>
   <p>Plume 是一款<strong>所见即所得</strong>的 Markdown 编辑器。正文支持 <a href="#preview">链接</a>、<mark>文本高亮</mark> 与 <code>inlineCode()</code> 行内代码，让排版细节自然呈现。</p>
@@ -19,13 +24,47 @@ const SAMPLE_HTML = `
 
 const state = {
   mode: 'all',
+  sortByDownloads: false,
   query: '',
   themes: [],
+  liveStats: new Map(),
+  localDownloads: readLocalDownloads(),
   activeTheme: null,
   cssCache: new Map(),
 };
 
 const $ = (id) => document.getElementById(id);
+
+function readLocalDownloads() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LOCAL_DOWNLOADS_KEY) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+function bumpLocalDownload(id) {
+  state.localDownloads[id] = (Number(state.localDownloads[id]) || 0) + 1;
+  try {
+    localStorage.setItem(LOCAL_DOWNLOADS_KEY, JSON.stringify(state.localDownloads));
+  } catch {
+    /* ignore */
+  }
+}
+
+function getDownloadCount(th) {
+  const base = Math.max(Number(th.downloads) || 0, state.liveStats.get(th.cssPath) || 0);
+  const local = Number(state.localDownloads[th.id]) || 0;
+  return base + local;
+}
+
+function formatCount(n) {
+  const num = Math.max(0, Number(n) || 0);
+  if (num >= 10000) return `${(num / 1000).toFixed(0)}k`;
+  if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  return String(num);
+}
 
 function escapeHtml(s) {
   return String(s || '').replace(/[&<>"']/g, (ch) => ({
@@ -43,7 +82,7 @@ function showToast(msg) {
 
 function getFilteredThemes() {
   const q = state.query.trim().toLowerCase();
-  return state.themes.filter((th) => {
+  const list = state.themes.filter((th) => {
     if (state.mode === 'light' && th.dark) return false;
     if (state.mode === 'dark' && !th.dark) return false;
     if (q) {
@@ -54,14 +93,18 @@ function getFilteredThemes() {
     }
     return true;
   });
+  if (state.sortByDownloads) {
+    list.sort((a, b) => getDownloadCount(b) - getDownloadCount(a) || a.id.localeCompare(b.id));
+  }
+  return list;
 }
 
 function buildSpecimenHtml(th) {
   const p = th.preview || {};
   const font = p.serif ? 'var(--font-serif)' : 'var(--font-sans)';
   const align = p.h1Align === 'center' ? 'center' : 'left';
-  const isRuled = th.id === 'academic-serif';
-  const isBar = th.id === 'wechat-emerald' || th.id === 'cyber-ink';
+  const isRuled = th.id === 'academic-serif' || th.id === 'blubook';
+  const isBar = th.id === 'wechat-emerald' || th.id === 'cyber-ink' || th.id === 'phycat-mint';
   const shortTitle = th.nameEn || th.name;
 
   return `
@@ -84,12 +127,16 @@ function renderGrid() {
   empty.hidden = list.length > 0;
 
   for (const th of list) {
+    const count = getDownloadCount(th);
     const item = document.createElement('a');
     item.className = 'theme-item';
     item.href = `#${encodeURIComponent(th.id)}`;
     item.innerHTML = `
       <div class="theme-thumb">${buildSpecimenHtml(th)}</div>
-      <p class="theme-name">${escapeHtml(th.nameEn || th.name)}</p>
+      <div class="theme-caption">
+        <p class="theme-name">${escapeHtml(th.nameEn || th.name)}</p>
+        <span class="theme-downloads" title="下载量 ${count}">↓ ${escapeHtml(formatCount(count))}</span>
+      </div>
     `;
     item.addEventListener('click', (e) => {
       e.preventDefault();
@@ -97,6 +144,13 @@ function renderGrid() {
     });
     grid.appendChild(item);
   }
+}
+
+function updateModalMeta() {
+  const th = state.activeTheme;
+  if (!th) return;
+  const count = getDownloadCount(th);
+  $('pv-meta').textContent = `v${th.version} · ${th.author} · ↓ ${formatCount(count)}`;
 }
 
 async function fetchThemeCss(th) {
@@ -108,10 +162,37 @@ async function fetchThemeCss(th) {
   return css;
 }
 
+async function triggerTrackedDownload(th) {
+  let css = '';
+  try {
+    // 优先走 jsDelivr CDN，使网页端下载与 Plume 客户端安装共用真实统计
+    const cdnRes = await fetch(`${JSDELIVR_CDN_BASE}/${th.cssPath}`);
+    if (cdnRes.ok) css = await cdnRes.text();
+  } catch {
+    /* fallback to local */
+  }
+  if (!css) {
+    css = await fetchThemeCss(th);
+  }
+  const blob = new Blob([css], { type: 'text/css;charset=utf-8' });
+  const blobUrl = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = blobUrl;
+  a.download = `${th.id}.css`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+
+  bumpLocalDownload(th.id);
+  updateModalMeta();
+  renderGrid();
+}
+
 async function openPreview(th) {
   state.activeTheme = th;
   $('pv-title').textContent = th.name;
-  $('pv-meta').textContent = `v${th.version} · ${th.author}`;
+  updateModalMeta();
   $('pv-download').href = `./${th.cssPath}`;
   $('pv-download').download = `${th.id}.css`;
   $('pv-stage').setAttribute('data-theme', th.id);
@@ -136,6 +217,30 @@ function closePreview() {
   state.activeTheme = null;
 }
 
+async function loadLiveStats() {
+  try {
+    const res = await fetch(JSDELIVR_STATS_URL);
+    if (!res.ok) return;
+    const files = await res.json();
+    if (!Array.isArray(files)) return;
+    let updated = false;
+    for (const item of files) {
+      const name = String(item?.name || '').replace(/^\/+/, '');
+      const hits = Number(item?.hits?.total || 0);
+      if (name.startsWith('themes/') && name.endsWith('.css') && hits > 0) {
+        state.liveStats.set(name, hits);
+        updated = true;
+      }
+    }
+    if (updated) {
+      renderGrid();
+      updateModalMeta();
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
 async function init() {
   $('mode-filter').addEventListener('click', (e) => {
     const btn = e.target.closest('.mode-tab');
@@ -149,9 +254,25 @@ async function init() {
     renderGrid();
   });
 
+  $('sort-toggle').addEventListener('click', () => {
+    state.sortByDownloads = !state.sortByDownloads;
+    $('sort-toggle').classList.toggle('is-active', state.sortByDownloads);
+    renderGrid();
+  });
+
   $('search-input').addEventListener('input', (e) => {
     state.query = e.target.value;
     renderGrid();
+  });
+
+  $('pv-download').addEventListener('click', async (e) => {
+    if (!state.activeTheme) return;
+    e.preventDefault();
+    try {
+      await triggerTrackedDownload(state.activeTheme);
+    } catch {
+      window.location.href = `./${state.activeTheme.cssPath}`;
+    }
   });
 
   $('pv-close').addEventListener('click', closePreview);
@@ -179,6 +300,7 @@ async function init() {
     const data = await res.json();
     state.themes = Array.isArray(data.themes) ? data.themes : [];
     renderGrid();
+    loadLiveStats();
   } catch {
     $('empty-state').textContent = '加载主题列表失败';
     $('empty-state').hidden = false;

@@ -20,12 +20,15 @@
 1. 在网页版主题展厅浏览并下载 `<id>.css`。
 2. 在 Plume 的 **主题商店 → 导入 CSS…** 中选择该文件，或直接放进 Plume 主题文件夹（保存后自动热重载）。
 
-## 精选主题一览（14 套）
+## 精选主题一览（20 套）
 
-### 浅色主题（7 套）
+### 浅色主题（10 套）
 
 | 主题 | ID | 风格标签 |
 |---|---|---|
+| Phycat Mint（菲猫·薄荷）*(Typora 热门移植)* | `phycat-mint` | 薄荷、水鸭青、清新 |
+| Blubook（蓝书）*(Typora 热门移植)* | `blubook` | 扁平、蔚蓝、清爽 |
+| Purple（紫韵）*(Typora 热门移植)* | `purple` | 紫色、经典、衬线标题 |
 | Catppuccin Latte（猫布奇诺·拿铁） | `catppuccin-latte` | 柔和、现代、编程 |
 | Rosé Pine Dawn（玫瑰松·晨曦） | `rose-pine-dawn` | 温暖、柔和、写作 |
 | Everforest Light（常青森·浅） | `everforest-light` | 护眼、自然、长文 |
@@ -34,10 +37,13 @@
 | Notion Clean（极简笔记） | `notion-clean` | 极简、知识库、笔记 |
 | WeChat Emerald（青翠公众号） | `wechat-emerald` | 公众号、排版、清新 |
 
-### 深色主题（7 套）
+### 深色主题（10 套）
 
 | 主题 | ID | 风格标签 |
 |---|---|---|
+| Drake Ayu（阿玉暗夜）*(Typora 热门移植)* | `drake-ayu` | 靛蓝、琥珀金、编程 |
+| Ursine Umbra（熊影暗夜）*(Typora 热门移植)* | `ursine-umbra` | Bear 风、衬线标题、写作 |
+| Mdmdt Dark（极简暗夜）*(Typora 热门移植)* | `mdmdt-dark` | 极简、钴蓝、代码 |
 | Catppuccin Mocha（猫布奇诺·摩卡） | `catppuccin-mocha` | 柔和、现代、编程 |
 | Tokyo Night（东京之夜） | `tokyo-night` | 科技、冷静、代码 |
 | Gruvbox Dark（复古暖暗） | `gruvbox-dark` | 复古、护眼、暖色 |

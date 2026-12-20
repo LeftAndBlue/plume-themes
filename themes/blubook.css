@@ -1,0 +1,83 @@
+/* @plume-theme
+ * name: Blubook（蓝书）
+ * name-en: Blubook
+ * author: HanryYu (Typora Port)
+ * version: 1.0.0
+ * base: white
+ * dark: false
+ * tags: light, typora, clean, blue
+ * description: 移植自 Typora 经典主题 Blubook，净白扁平纸面搭配蔚蓝链接与柔和琥珀高亮。
+ * description-en: Ported from the classic Typora Blubook theme featuring flat white paper, azure links, and crisp structure.
+ * license: Apache-2.0
+ */
+:root[data-theme="blubook"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --h1-align: left;
+
+  --bg: #ffffff;
+  --bg-soft: #f5f7f9;
+  --chrome-bg: #eaf0f6;
+  --chrome-hover: #dce5f0;
+  --chrome-active: #cedbe9;
+  --chrome-border: #d5e0ec;
+
+  --text: #242a31;
+  --text-muted: #5d6670;
+  --text-faint: #9da6b0;
+  --heading: #183055;
+  --strong: #122440;
+
+  --border: #e6ecf1;
+  --border-strong: #cdd8e3;
+  --hover-bg: #eef3f8;
+  --active-bg: #e2ebf4;
+
+  --accent: #3884fe;
+  --accent-soft: rgba(56, 132, 254, 0.12);
+  --accent-underline: rgba(56, 132, 254, 0.4);
+
+  --sel-bg: rgba(135, 206, 250, 0.32);
+  --caret: #3884fe;
+  --match-bg: rgba(248, 192, 116, 0.32);
+  --match-border: #e5a94c;
+  --match-bg-strong: rgba(248, 192, 116, 0.52);
+
+  --code-bg: #f5f7f9;
+  --code-text: #183055;
+  --code-border: #e2e8ef;
+  --chip-bg: #eef2f6;
+
+  --quote-bar: #3884fe;
+  --quote-text: #5d5d5d;
+  --quote-bg: #f6f9fb;
+
+  --table-head-bg: #eff4f9;
+  --table-zebra: #f9fbfd;
+  --checkbox-border: #a6b7ca;
+
+  --panel-bg: #ffffff;
+  --btn-bg: #f3f6fa;
+  --scrollbar: #cfd9e4;
+  --scrollbar-hover: #b3c3d4;
+
+  --mark-bg: rgba(248, 192, 116, 0.42);
+  --danger: #db2d20;
+  --danger-soft: #fdeeee;
+
+  --syn-keyword: #8250df;
+  --syn-name: #242a31;
+  --syn-func: #3884fe;
+  --syn-const: #b45309;
+  --syn-type: #0e7490;
+  --syn-op: #0284c7;
+  --syn-comment: #8c9aa8;
+  --syn-string: #0f8a5f;
+  --syn-invalid: #db2d20;
+}
+
+/* @plume-custom-css */
+:root[data-theme="blubook"] .cm-heading-1 {
+  border-bottom: 1.5px solid #e6ecf1;
+  padding-bottom: 0.28em;
+}

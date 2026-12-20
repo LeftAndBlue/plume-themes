@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Drake Ayu（阿玉暗夜）
+ * name-en: Drake Ayu
+ * author: liangjingkanji (Typora Port)
+ * version: 1.0.0
+ * base: night
+ * dark: true
+ * tags: dark, typora, coding, warm
+ * description: 移植自高星 Typora 主题 Drake Ayu，深海靛蓝底色搭配琥珀金重点与柔和语法色。
+ * description-en: Ported from the top-starred Typora Drake Ayu theme with deep navy surfaces and warm golden highlights.
+ * license: MIT
+ */
+:root[data-theme="drake-ayu"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --h1-align: left;
+
+  --bg: #20242f;
+  --bg-soft: #1a1e29;
+  --chrome-bg: #151924;
+  --chrome-hover: #212636;
+  --chrome-active: #2a3042;
+  --chrome-border: #2b3142;
+
+  --text: #b0b1ac;
+  --text-muted: #8a8d89;
+  --text-faint: #5c6773;
+  --heading: #cbcdbf;
+  --strong: #e3e5d8;
+
+  --border: #2c3140;
+  --border-strong: #3d4459;
+  --hover-bg: #252a38;
+  --active-bg: #2e3445;
+
+  --accent: #fcc65c;
+  --accent-soft: rgba(252, 198, 92, 0.14);
+  --accent-underline: rgba(255, 204, 102, 0.42);
+
+  --sel-bg: rgba(52, 115, 176, 0.4);
+  --caret: #ffcc66;
+  --match-bg: rgba(255, 204, 102, 0.22);
+  --match-border: #ffcc66;
+  --match-bg-strong: rgba(255, 204, 102, 0.38);
+
+  --code-bg: #151924;
+  --code-text: #ffcc66;
+  --code-border: #262b3a;
+  --chip-bg: #262b3a;
+
+  --quote-bar: #fcc65c;
+  --quote-text: #b0b1ac;
+  --quote-bg: rgba(255, 204, 102, 0.06);
+
+  --table-head-bg: #1a1e29;
+  --table-zebra: #1d212c;
+  --checkbox-border: #535a6e;
+
+  --panel-bg: #1c202b;
+  --btn-bg: #262b3a;
+  --scrollbar: #363d50;
+  --scrollbar-hover: #49526a;
+
+  --mark-bg: rgba(255, 215, 96, 0.28);
+  --danger: #d1675a;
+  --danger-soft: rgba(209, 103, 90, 0.18);
+
+  --syn-keyword: #ffa759;
+  --syn-name: #b0b1ac;
+  --syn-func: #ffd580;
+  --syn-const: #6897bb;
+  --syn-type: #aabbcc;
+  --syn-op: #ffc66d;
+  --syn-comment: #5c6773;
+  --syn-string: #9cc16b;
+  --syn-invalid: #d1675a;
+}

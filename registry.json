@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repo": "LeftAndBlue/plume-themes",
   "galleryUrl": "https://leftandblue.github.io/plume-themes/",
-  "generatedAt": "2026-12-20T13:14:33.957Z",
+  "generatedAt": "2026-12-20T13:26:27.822Z",
   "themes": [
     {
       "id": "academic-serif",
@@ -48,7 +48,56 @@
         "synComment": "#7d8590",
         "serif": true,
         "h1Align": "center"
-      }
+      },
+      "downloads": 0
+    },
+    {
+      "id": "blubook",
+      "name": "Blubook（蓝书）",
+      "nameEn": "Blubook",
+      "author": "HanryYu (Typora Port)",
+      "version": "1.0.0",
+      "base": "white",
+      "dark": false,
+      "tags": [
+        "light",
+        "typora",
+        "clean",
+        "blue"
+      ],
+      "description": "移植自 Typora 经典主题 Blubook，净白扁平纸面搭配蔚蓝链接与柔和琥珀高亮。",
+      "descriptionEn": "Ported from the classic Typora Blubook theme featuring flat white paper, azure links, and crisp structure.",
+      "license": "Apache-2.0",
+      "cssPath": "themes/blubook.css",
+      "bytes": 2011,
+      "sha256": "9c3860855be60d78f399fba58972d50a816edc91c2ef16c6399082525561b680",
+      "swatch": [
+        "#ffffff",
+        "#3884fe",
+        "#242a31"
+      ],
+      "preview": {
+        "bg": "#ffffff",
+        "bgSoft": "#f5f7f9",
+        "chromeBg": "#eaf0f6",
+        "text": "#242a31",
+        "textMuted": "#5d6670",
+        "heading": "#183055",
+        "accent": "#3884fe",
+        "border": "#e6ecf1",
+        "codeBg": "#f5f7f9",
+        "codeText": "#183055",
+        "quoteBar": "#3884fe",
+        "quoteBg": "#f6f9fb",
+        "markBg": "rgba(248, 192, 116, 0.42)",
+        "synKeyword": "#8250df",
+        "synFunc": "#3884fe",
+        "synString": "#0f8a5f",
+        "synComment": "#8c9aa8",
+        "serif": false,
+        "h1Align": "left"
+      },
+      "downloads": 0
     },
     {
       "id": "catppuccin-latte",
@@ -94,7 +143,8 @@
         "synComment": "#8c8fa1",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
     },
     {
       "id": "everforest-light",
@@ -140,7 +190,8 @@
         "synComment": "#939f91",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
     },
     {
       "id": "ink-wash",
@@ -186,7 +237,8 @@
         "synComment": "#91887c",
         "serif": true,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
     },
     {
       "id": "notion-clean",
@@ -232,7 +284,104 @@
         "synComment": "#9b9a97",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
+    },
+    {
+      "id": "phycat-mint",
+      "name": "Phycat Mint（菲猫·薄荷）",
+      "nameEn": "Phycat Mint",
+      "author": "sumruler (Typora Port)",
+      "version": "1.0.0",
+      "base": "white",
+      "dark": false,
+      "tags": [
+        "light",
+        "typora",
+        "fresh",
+        "mint"
+      ],
+      "description": "移植自 Typora 热门主题 Phycat（薄荷版），清爽水鸭青标题与薄荷微光点缀。",
+      "descriptionEn": "Ported from the popular Typora Phycat Mint theme with crisp teal headings and airy mint accents.",
+      "license": "MIT",
+      "cssPath": "themes/phycat-mint.css",
+      "bytes": 2011,
+      "sha256": "9ebac03a821d2b16759e9acd3492eecc77ebec4c0fbf783a7eff0bd77d108abe",
+      "swatch": [
+        "#ffffff",
+        "#3db8bf",
+        "#333333"
+      ],
+      "preview": {
+        "bg": "#ffffff",
+        "bgSoft": "#f3fbfb",
+        "chromeBg": "#edf8f8",
+        "text": "#333333",
+        "textMuted": "#5c6b6e",
+        "heading": "#089ba3",
+        "accent": "#3db8bf",
+        "border": "#d8ecee",
+        "codeBg": "#f1fcfc",
+        "codeText": "#089ba3",
+        "quoteBar": "#3db8bf",
+        "quoteBg": "#f4fcfc",
+        "markBg": "rgba(128, 247, 196, 0.36)",
+        "synKeyword": "#089ba3",
+        "synFunc": "#0284c7",
+        "synString": "#15803d",
+        "synComment": "#8ea3a7",
+        "serif": false,
+        "h1Align": "left"
+      },
+      "downloads": 0
+    },
+    {
+      "id": "purple",
+      "name": "Purple（紫韵）",
+      "nameEn": "Purple",
+      "author": "hliu202 (Typora Port)",
+      "version": "1.0.0",
+      "base": "white",
+      "dark": false,
+      "tags": [
+        "light",
+        "typora",
+        "purple",
+        "classic"
+      ],
+      "description": "移植自 Typora 经典主题 Purple，优雅薰衣草紫标题配青绿链接与浅紫行内代码。",
+      "descriptionEn": "Ported from the beloved Typora Purple theme with refined lavender headings and teal links.",
+      "license": "MIT",
+      "cssPath": "themes/purple.css",
+      "bytes": 1859,
+      "sha256": "a75981e2737994eeb6d90ce4a6b6b65937aabd1b94e259265c116d6a832ca3e3",
+      "swatch": [
+        "#ffffff",
+        "#2aa899",
+        "#444444"
+      ],
+      "preview": {
+        "bg": "#ffffff",
+        "bgSoft": "#fafafa",
+        "chromeBg": "#f4f2f9",
+        "text": "#444444",
+        "textMuted": "#666666",
+        "heading": "#8064a9",
+        "accent": "#2aa899",
+        "border": "#e7e7e7",
+        "codeBg": "#f4f2f9",
+        "codeText": "#745fb5",
+        "quoteBar": "#745fb5",
+        "quoteBg": "#f9f7fc",
+        "markBg": "rgba(173, 146, 224, 0.25)",
+        "synKeyword": "#8064a9",
+        "synFunc": "#0451a5",
+        "synString": "#2c8a7a",
+        "synComment": "#9daab6",
+        "serif": false,
+        "h1Align": "left"
+      },
+      "downloads": 0
     },
     {
       "id": "rose-pine-dawn",
@@ -278,7 +427,8 @@
         "synComment": "#9893a5",
         "serif": true,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
     },
     {
       "id": "wechat-emerald",
@@ -324,7 +474,8 @@
         "synComment": "#8aa096",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
     },
     {
       "id": "catppuccin-mocha",
@@ -370,7 +521,8 @@
         "synComment": "#6c7086",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
     },
     {
       "id": "cyber-ink",
@@ -416,7 +568,8 @@
         "synComment": "#5b6d85",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
     },
     {
       "id": "dracula",
@@ -462,7 +615,56 @@
         "synComment": "#6272a4",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
+    },
+    {
+      "id": "drake-ayu",
+      "name": "Drake Ayu（阿玉暗夜）",
+      "nameEn": "Drake Ayu",
+      "author": "liangjingkanji (Typora Port)",
+      "version": "1.0.0",
+      "base": "night",
+      "dark": true,
+      "tags": [
+        "dark",
+        "typora",
+        "coding",
+        "warm"
+      ],
+      "description": "移植自高星 Typora 主题 Drake Ayu，深海靛蓝底色搭配琥珀金重点与柔和语法色。",
+      "descriptionEn": "Ported from the top-starred Typora Drake Ayu theme with deep navy surfaces and warm golden highlights.",
+      "license": "MIT",
+      "cssPath": "themes/drake-ayu.css",
+      "bytes": 1919,
+      "sha256": "eb3151f5327a065f587bae9c1d074f243d9576bd3426ab818ffde3ce11530a82",
+      "swatch": [
+        "#20242f",
+        "#fcc65c",
+        "#b0b1ac"
+      ],
+      "preview": {
+        "bg": "#20242f",
+        "bgSoft": "#1a1e29",
+        "chromeBg": "#151924",
+        "text": "#b0b1ac",
+        "textMuted": "#8a8d89",
+        "heading": "#cbcdbf",
+        "accent": "#fcc65c",
+        "border": "#2c3140",
+        "codeBg": "#151924",
+        "codeText": "#ffcc66",
+        "quoteBar": "#fcc65c",
+        "quoteBg": "rgba(255, 204, 102, 0.06)",
+        "markBg": "rgba(255, 215, 96, 0.28)",
+        "synKeyword": "#ffa759",
+        "synFunc": "#ffd580",
+        "synString": "#9cc16b",
+        "synComment": "#5c6773",
+        "serif": false,
+        "h1Align": "left"
+      },
+      "downloads": 0
     },
     {
       "id": "everforest-dark",
@@ -508,7 +710,8 @@
         "synComment": "#859289",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
     },
     {
       "id": "gruvbox-dark",
@@ -554,7 +757,56 @@
         "synComment": "#928374",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
+    },
+    {
+      "id": "mdmdt-dark",
+      "name": "Mdmdt Dark（极简暗夜）",
+      "nameEn": "Mdmdt Dark",
+      "author": "cayxc (Typora Port)",
+      "version": "1.0.0",
+      "base": "night",
+      "dark": true,
+      "tags": [
+        "dark",
+        "typora",
+        "minimal",
+        "coding"
+      ],
+      "description": "移植自 Typora 极简文档主题 Mdmdt Dark，深石墨黑底色配钴蓝强调与明快代码着色。",
+      "descriptionEn": "Ported from the Typora Mdmdt Dark theme with graphite surfaces, cobalt accents, and vivid syntax colors.",
+      "license": "Apache-2.0",
+      "cssPath": "themes/mdmdt-dark.css",
+      "bytes": 1919,
+      "sha256": "c6d2c3b4364b3494672b4b06df320cf7357086503897f96dbe91dcb83323d632",
+      "swatch": [
+        "#1b1b1f",
+        "#3e69d7",
+        "#d0d0d0"
+      ],
+      "preview": {
+        "bg": "#1b1b1f",
+        "bgSoft": "#222329",
+        "chromeBg": "#17171b",
+        "text": "#d0d0d0",
+        "textMuted": "#98a0ad",
+        "heading": "#e8ecf4",
+        "accent": "#3e69d7",
+        "border": "#353840",
+        "codeBg": "#24262e",
+        "codeText": "#bbc7fd",
+        "quoteBar": "#3e69d7",
+        "quoteBg": "rgba(62, 105, 215, 0.08)",
+        "markBg": "rgba(245, 145, 2, 0.28)",
+        "synKeyword": "#bb59fd",
+        "synFunc": "#3876eb",
+        "synString": "#02be74",
+        "synComment": "#667c89",
+        "serif": false,
+        "h1Align": "left"
+      },
+      "downloads": 0
     },
     {
       "id": "rose-pine",
@@ -600,7 +852,8 @@
         "synComment": "#6e6a86",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
     },
     {
       "id": "tokyo-night",
@@ -646,7 +899,56 @@
         "synComment": "#565f89",
         "serif": false,
         "h1Align": "left"
-      }
+      },
+      "downloads": 0
+    },
+    {
+      "id": "ursine-umbra",
+      "name": "Ursine Umbra（熊影暗夜）",
+      "nameEn": "Ursine Umbra",
+      "author": "noatpad (Typora Port)",
+      "version": "1.0.0",
+      "base": "night",
+      "dark": true,
+      "tags": [
+        "dark",
+        "typora",
+        "writing",
+        "bear"
+      ],
+      "description": "移植自 Typora 经典 Bear 风格暗色主题 Ursine Umbra，衬线标题配沉稳炭灰底色与冰蓝链接。",
+      "descriptionEn": "Ported from the classic Bear-inspired Typora Ursine Umbra theme with serif headings and crisp sky-blue links.",
+      "license": "MIT",
+      "cssPath": "themes/ursine-umbra.css",
+      "bytes": 1941,
+      "sha256": "fc68cfdb5a47250b410056dfeb2273b2411ab921bec288468e60d48b19537376",
+      "swatch": [
+        "#1e2022",
+        "#6bcafb",
+        "#dddddd"
+      ],
+      "preview": {
+        "bg": "#1e2022",
+        "bgSoft": "#252729",
+        "chromeBg": "#2b2b2b",
+        "text": "#dddddd",
+        "textMuted": "#9da3ae",
+        "heading": "#f2f2f2",
+        "accent": "#6bcafb",
+        "border": "#34373a",
+        "codeBg": "#282a36",
+        "codeText": "#6bcafb",
+        "quoteBar": "#428bca",
+        "quoteBg": "#232528",
+        "markBg": "rgba(16, 125, 162, 0.55)",
+        "synKeyword": "#ff79c6",
+        "synFunc": "#50fa7b",
+        "synString": "#f1fa8c",
+        "synComment": "#6272a4",
+        "serif": false,
+        "h1Align": "left"
+      },
+      "downloads": 0
     }
   ]
 }

@@ -139,6 +139,32 @@ a {
   background: #333333;
 }
 
+.filter-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sort-link {
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  color: #888888;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.sort-link:hover {
+  color: #333333;
+}
+
+.sort-link.is-active {
+  color: #1f1f1f;
+  font-weight: 500;
+}
+
 .search-input {
   width: 180px;
   height: 30px;
@@ -278,8 +304,16 @@ a {
   overflow: hidden;
 }
 
+.theme-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
 .theme-name {
-  margin: 12px 0 0;
+  margin: 0;
   font-size: 14px;
   font-weight: 400;
   color: #666666;
@@ -290,8 +324,20 @@ a {
   transition: color 0.15s ease;
 }
 
+.theme-downloads {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #9c9c9c;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
 .theme-item:hover .theme-name {
   color: #1f1f1f;
+}
+
+.theme-item:hover .theme-downloads {
+  color: #666666;
 }
 
 .empty-state {

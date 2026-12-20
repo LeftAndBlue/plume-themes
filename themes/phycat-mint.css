@@ -1,0 +1,83 @@
+/* @plume-theme
+ * name: Phycat Mint（菲猫·薄荷）
+ * name-en: Phycat Mint
+ * author: sumruler (Typora Port)
+ * version: 1.0.0
+ * base: white
+ * dark: false
+ * tags: light, typora, fresh, mint
+ * description: 移植自 Typora 热门主题 Phycat（薄荷版），清爽水鸭青标题与薄荷微光点缀。
+ * description-en: Ported from the popular Typora Phycat Mint theme with crisp teal headings and airy mint accents.
+ * license: MIT
+ */
+:root[data-theme="phycat-mint"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --h1-align: left;
+
+  --bg: #ffffff;
+  --bg-soft: #f3fbfb;
+  --chrome-bg: #edf8f8;
+  --chrome-hover: #def2f3;
+  --chrome-active: #cdeaea;
+  --chrome-border: #d2eaec;
+
+  --text: #333333;
+  --text-muted: #5c6b6e;
+  --text-faint: #8fa1a5;
+  --heading: #089ba3;
+  --strong: #1a2c2f;
+
+  --border: #d8ecee;
+  --border-strong: #b6dce0;
+  --hover-bg: #eef9fa;
+  --active-bg: #dff4f5;
+
+  --accent: #3db8bf;
+  --accent-soft: rgba(61, 184, 191, 0.14);
+  --accent-underline: rgba(61, 184, 191, 0.45);
+
+  --sel-bg: rgba(122, 234, 240, 0.3);
+  --caret: #089ba3;
+  --match-bg: rgba(122, 234, 240, 0.35);
+  --match-border: #3db8bf;
+  --match-bg-strong: rgba(61, 184, 191, 0.38);
+
+  --code-bg: #f1fcfc;
+  --code-text: #089ba3;
+  --code-border: #d2eef0;
+  --chip-bg: #e7f7f8;
+
+  --quote-bar: #3db8bf;
+  --quote-text: #4c6468;
+  --quote-bg: #f4fcfc;
+
+  --table-head-bg: #eaf8f9;
+  --table-zebra: #f8fdfd;
+  --checkbox-border: #8bcdd1;
+
+  --panel-bg: #ffffff;
+  --btn-bg: #effafa;
+  --scrollbar: #c5e3e6;
+  --scrollbar-hover: #9bd0d5;
+
+  --mark-bg: rgba(128, 247, 196, 0.36);
+  --danger: #e05252;
+  --danger-soft: #fdeeee;
+
+  --syn-keyword: #089ba3;
+  --syn-name: #2e3b3e;
+  --syn-func: #0284c7;
+  --syn-const: #d97706;
+  --syn-type: #7c3aed;
+  --syn-op: #0d9488;
+  --syn-comment: #8ea3a7;
+  --syn-string: #15803d;
+  --syn-invalid: #e05252;
+}
+
+/* @plume-custom-css */
+:root[data-theme="phycat-mint"] .cm-heading-2 {
+  padding-left: 0.55em;
+  border-left: 4px solid #3db8bf;
+}

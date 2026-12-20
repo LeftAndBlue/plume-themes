@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Purple（紫韵）
+ * name-en: Purple
+ * author: hliu202 (Typora Port)
+ * version: 1.0.0
+ * base: white
+ * dark: false
+ * tags: light, typora, purple, classic
+ * description: 移植自 Typora 经典主题 Purple，优雅薰衣草紫标题配青绿链接与浅紫行内代码。
+ * description-en: Ported from the beloved Typora Purple theme with refined lavender headings and teal links.
+ * license: MIT
+ */
+:root[data-theme="purple"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-serif);
+  --h1-align: left;
+
+  --bg: #ffffff;
+  --bg-soft: #fafafa;
+  --chrome-bg: #f4f2f9;
+  --chrome-hover: #eae5f5;
+  --chrome-active: #dfd8ef;
+  --chrome-border: #e5dff0;
+
+  --text: #444444;
+  --text-muted: #666666;
+  --text-faint: #888888;
+  --heading: #8064a9;
+  --strong: #2d2638;
+
+  --border: #e7e7e7;
+  --border-strong: #d4cde0;
+  --hover-bg: #f4f2f9;
+  --active-bg: #ebe6f5;
+
+  --accent: #2aa899;
+  --accent-soft: rgba(128, 100, 169, 0.12);
+  --accent-underline: rgba(42, 168, 153, 0.42);
+
+  --sel-bg: rgba(128, 100, 169, 0.18);
+  --caret: #8064a9;
+  --match-bg: rgba(180, 155, 224, 0.28);
+  --match-border: #8064a9;
+  --match-bg-strong: rgba(128, 100, 169, 0.36);
+
+  --code-bg: #f4f2f9;
+  --code-text: #745fb5;
+  --code-border: #e5dff2;
+  --chip-bg: #f2eff8;
+
+  --quote-bar: #745fb5;
+  --quote-text: #625a70;
+  --quote-bg: #f9f7fc;
+
+  --table-head-bg: #f4f2f9;
+  --table-zebra: #fbfafd;
+  --checkbox-border: #b8add0;
+
+  --panel-bg: #ffffff;
+  --btn-bg: #f6f4fa;
+  --scrollbar: #dbd5e8;
+  --scrollbar-hover: #c1b7d8;
+
+  --mark-bg: rgba(173, 146, 224, 0.25);
+  --danger: #c9465b;
+  --danger-soft: #fdeef1;
+
+  --syn-keyword: #8064a9;
+  --syn-name: #3a3432;
+  --syn-func: #0451a5;
+  --syn-const: #a34e8f;
+  --syn-type: #2aa899;
+  --syn-op: #745fb5;
+  --syn-comment: #9daab6;
+  --syn-string: #2c8a7a;
+  --syn-invalid: #c9465b;
+}

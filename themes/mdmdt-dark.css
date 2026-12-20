@@ -1,0 +1,77 @@
+/* @plume-theme
+ * name: Mdmdt Dark（极简暗夜）
+ * name-en: Mdmdt Dark
+ * author: cayxc (Typora Port)
+ * version: 1.0.0
+ * base: night
+ * dark: true
+ * tags: dark, typora, minimal, coding
+ * description: 移植自 Typora 极简文档主题 Mdmdt Dark，深石墨黑底色配钴蓝强调与明快代码着色。
+ * description-en: Ported from the Typora Mdmdt Dark theme with graphite surfaces, cobalt accents, and vivid syntax colors.
+ * license: Apache-2.0
+ */
+:root[data-theme="mdmdt-dark"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --h1-align: left;
+
+  --bg: #1b1b1f;
+  --bg-soft: #222329;
+  --chrome-bg: #17171b;
+  --chrome-hover: #282a32;
+  --chrome-active: #31343e;
+  --chrome-border: #33363f;
+
+  --text: #d0d0d0;
+  --text-muted: #98a0ad;
+  --text-faint: #667c89;
+  --heading: #e8ecf4;
+  --strong: #ffffff;
+
+  --border: #353840;
+  --border-strong: #464b50;
+  --hover-bg: #282a32;
+  --active-bg: #323540;
+
+  --accent: #3e69d7;
+  --accent-soft: rgba(62, 105, 215, 0.18);
+  --accent-underline: rgba(62, 105, 215, 0.5);
+
+  --sel-bg: rgba(62, 105, 215, 0.3);
+  --caret: #6083ff;
+  --match-bg: rgba(245, 145, 2, 0.24);
+  --match-border: #f59102;
+  --match-bg-strong: rgba(245, 145, 2, 0.4);
+
+  --code-bg: #24262e;
+  --code-text: #bbc7fd;
+  --code-border: #363944;
+  --chip-bg: #282a32;
+
+  --quote-bar: #3e69d7;
+  --quote-text: #aeb6c4;
+  --quote-bg: rgba(62, 105, 215, 0.08);
+
+  --table-head-bg: #252730;
+  --table-zebra: #1f2026;
+  --checkbox-border: #525866;
+
+  --panel-bg: #202127;
+  --btn-bg: #282a32;
+  --scrollbar: #3b3f4a;
+  --scrollbar-hover: #525866;
+
+  --mark-bg: rgba(245, 145, 2, 0.28);
+  --danger: #e30f2e;
+  --danger-soft: rgba(227, 15, 46, 0.16);
+
+  --syn-keyword: #bb59fd;
+  --syn-name: #d0d0d0;
+  --syn-func: #3876eb;
+  --syn-const: #f59102;
+  --syn-type: #40d7ec;
+  --syn-op: #40d7ec;
+  --syn-comment: #667c89;
+  --syn-string: #02be74;
+  --syn-invalid: #f4395d;
+}
