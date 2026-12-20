@@ -42,11 +42,21 @@ a {
 }
 
 .brand {
-  font-size: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
   font-weight: 300;
   letter-spacing: -0.02em;
   color: #2f2f2f;
   line-height: 1;
+}
+
+.brand-logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
 }
 
 .site-nav {
