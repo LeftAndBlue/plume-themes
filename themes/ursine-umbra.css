@@ -2,7 +2,7 @@
  * name: Ursine Umbra（熊影暗夜）
  * name-en: Ursine Umbra
  * author: noatpad (Typora Port)
- * version: 1.1.0
+ * version: 1.2.0
  * base: night
  * dark: true
  * tags: dark, typora, writing, bear
@@ -53,6 +53,8 @@
   --fence-border: rgba(255, 255, 255, 0.15);
   --fence-text: #f8f8f2;
   --fence-gutter: #6d8a88;
+  --fence-radius: 8px;
+  --fence-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
   --chip-bg: #2d3034;
 
   --quote-bar: #428bca;
@@ -77,6 +79,9 @@
   --table-head-bg: #343639;
   --table-zebra: #222426;
   --checkbox-border: #5c6066;
+  --list-marker: #6bcafb;
+  --img-radius: 8px;
+  --img-shadow: 0 6px 22px rgba(0, 0, 0, 0.38);
 
   --panel-bg: #242628;
   --btn-bg: #2f3134;

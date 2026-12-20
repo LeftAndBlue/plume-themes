@@ -2,7 +2,7 @@
  * name: Notion Clean（极简笔记）
  * name-en: Notion Clean
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: white
  * dark: false
  * tags: light, minimal, notes
@@ -21,6 +21,9 @@
   --chrome-hover: #ecebe7;
   --chrome-active: #e3e2de;
   --chrome-border: #e9e9e7;
+  --chrome-text: #37352f;
+  --chrome-text-muted: #6f6e69;
+  --chrome-text-faint: #9b9a97;
 
   --text: #37352f;
   --text-muted: #6f6e69;
@@ -46,15 +49,39 @@
   --code-bg: #f4f3ef;
   --code-text: #eb5757;
   --code-border: #e9e8e4;
+  --fence-bg: #f7f6f3;
+  --fence-border: #e9e9e7;
+  --fence-text: #37352f;
+  --fence-gutter: #9b9a97;
+  --fence-radius: 6px;
+  --fence-shadow: none;
   --chip-bg: #f1f0ec;
 
   --quote-bar: #37352f;
   --quote-text: #54524c;
   --quote-bg: #fafaf8;
 
+  --callout-note: #2383e2;
+  --callout-tip: #448361;
+  --callout-important: #9065b0;
+  --callout-warning: #d9730d;
+  --callout-caution: #d44c47;
+
+  --frontmatter-bg: #f7f6f3;
+  --frontmatter-border: #e9e9e7;
+  --frontmatter-text: #6f6e69;
+  --toc-bg: #f7f6f3;
+  --toc-border: #e3e2df;
+  --footnote-bg: #f7f6f3;
+  --footnote-border: #e9e9e7;
+  --footnote-text: #6f6e69;
+
   --table-head-bg: #f7f6f3;
   --table-zebra: #fcfcfb;
   --checkbox-border: #b8b6b0;
+  --list-marker: #6f6e69;
+  --img-radius: 6px;
+  --img-shadow: 0 2px 12px rgba(55, 53, 47, 0.06);
 
   --panel-bg: #ffffff;
   --btn-bg: #f7f6f3;

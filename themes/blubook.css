@@ -2,7 +2,7 @@
  * name: Blubook（蓝书）
  * name-en: Blubook
  * author: HanryYu (Typora Port)
- * version: 1.1.0
+ * version: 1.2.0
  * base: white
  * dark: false
  * tags: light, typora, clean, blue
@@ -53,6 +53,8 @@
   --fence-border: #243e66;
   --fence-text: #f8f8f2;
   --fence-gutter: #7f95b5;
+  --fence-radius: 8px;
+  --fence-shadow: 0 6px 20px rgba(24, 48, 85, 0.18);
   --chip-bg: #eef2f6;
 
   --quote-bar: #3884fe;
@@ -77,6 +79,9 @@
   --table-head-bg: #eff4f9;
   --table-zebra: #f9fbfd;
   --checkbox-border: #a6b7ca;
+  --list-marker: #3884fe;
+  --img-radius: 8px;
+  --img-shadow: 0 4px 18px rgba(24, 48, 85, 0.10);
 
   --panel-bg: #ffffff;
   --btn-bg: #f3f6fa;
@@ -99,7 +104,8 @@
 }
 
 /* @plume-custom-css */
-:root[data-theme="blubook"] .cm-heading-1 {
-  border-bottom: 1.5px solid #e6ecf1;
-  padding-bottom: 0.28em;
+:root[data-theme="blubook"]:not([data-heading-style]) .cm-editor .cm-line.cm-h1::after,
+:root[data-theme="blubook"][data-heading-style="default"] .cm-editor .cm-line.cm-h1::after {
+  height: 1.5px;
+  background: #cdd8e3;
 }

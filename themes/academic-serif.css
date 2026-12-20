@@ -2,7 +2,7 @@
  * name: Academic Paper（学术论文）
  * name-en: Academic Paper
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: white
  * dark: false
  * tags: light, serif, academic
@@ -21,6 +21,9 @@
   --chrome-hover: #e2e5ea;
   --chrome-active: #d7dbe2;
   --chrome-border: #d8dce3;
+  --chrome-text: #1f242c;
+  --chrome-text-muted: #525b68;
+  --chrome-text-faint: #848d99;
 
   --text: #1f242c;
   --text-muted: #525b68;
@@ -46,15 +49,39 @@
   --code-bg: #f4f5f7;
   --code-text: #1d4e89;
   --code-border: #dfe3e9;
+  --fence-bg: #f4f5f7;
+  --fence-border: #dcdfe6;
+  --fence-text: #1f242c;
+  --fence-gutter: #848d99;
+  --fence-radius: 3px;
+  --fence-shadow: none;
   --chip-bg: #eef0f3;
 
   --quote-bar: #1d4e89;
   --quote-text: #454f5d;
   --quote-bg: #f7f8fa;
 
+  --callout-note: #1d4e89;
+  --callout-tip: #2f6f4e;
+  --callout-important: #5b4b8a;
+  --callout-warning: #a66d1b;
+  --callout-caution: #a61c1c;
+
+  --frontmatter-bg: #f6f7f9;
+  --frontmatter-border: #d8dce3;
+  --frontmatter-text: #525b68;
+  --toc-bg: #f8f9fb;
+  --toc-border: #d0d6e0;
+  --footnote-bg: #f8f9fb;
+  --footnote-border: #d8dce3;
+  --footnote-text: #525b68;
+
   --table-head-bg: #f0f2f6;
   --table-zebra: #fafbfc;
   --checkbox-border: #9da6b4;
+  --list-marker: #1d4e89;
+  --img-radius: 2px;
+  --img-shadow: none;
 
   --panel-bg: #fefefe;
   --btn-bg: #f3f5f8;
@@ -77,12 +104,12 @@
 }
 
 /* @plume-custom-css */
-:root[data-theme="academic-serif"] .cm-heading-1 {
+:root[data-theme="academic-serif"]:not([data-heading-style]) .cm-editor .cm-line.cm-h1,
+:root[data-theme="academic-serif"][data-heading-style="default"] .cm-editor .cm-line.cm-h1 {
   letter-spacing: 0.02em;
-  border-bottom: 1.5px solid #1d4e89;
-  padding-bottom: 0.3em;
 }
-:root[data-theme="academic-serif"] .cm-heading-2 {
-  border-bottom: 1px solid #d8dce3;
-  padding-bottom: 0.2em;
+:root[data-theme="academic-serif"]:not([data-heading-style]) .cm-editor .cm-line.cm-h1::after,
+:root[data-theme="academic-serif"][data-heading-style="default"] .cm-editor .cm-line.cm-h1::after {
+  height: 1.5px;
+  background: #1d4e89;
 }

@@ -2,7 +2,7 @@
  * name: Phycat Mint（菲猫·薄荷）
  * name-en: Phycat Mint
  * author: sumruler (Typora Port)
- * version: 1.0.0
+ * version: 1.1.0
  * base: white
  * dark: false
  * tags: light, typora, fresh, mint
@@ -21,6 +21,9 @@
   --chrome-hover: #def2f3;
   --chrome-active: #cdeaea;
   --chrome-border: #d2eaec;
+  --chrome-text: #243b3e;
+  --chrome-text-muted: #5c6b6e;
+  --chrome-text-faint: #8fa1a5;
 
   --text: #333333;
   --text-muted: #5c6b6e;
@@ -46,15 +49,39 @@
   --code-bg: #f1fcfc;
   --code-text: #089ba3;
   --code-border: #d2eef0;
+  --fence-bg: #f1fcfc;
+  --fence-border: #cde9ec;
+  --fence-text: #2e3b3e;
+  --fence-gutter: #8ea3a7;
+  --fence-radius: 10px;
+  --fence-shadow: 0 4px 16px rgba(8, 155, 163, 0.06);
   --chip-bg: #e7f7f8;
 
   --quote-bar: #3db8bf;
   --quote-text: #4c6468;
   --quote-bg: #f4fcfc;
 
+  --callout-note: #0284c7;
+  --callout-tip: #089ba3;
+  --callout-important: #7c3aed;
+  --callout-warning: #d97706;
+  --callout-caution: #e05252;
+
+  --frontmatter-bg: #f3fbfb;
+  --frontmatter-border: #d2eaec;
+  --frontmatter-text: #5c6b6e;
+  --toc-bg: #f3fbfb;
+  --toc-border: #cde9ec;
+  --footnote-bg: #f3fbfb;
+  --footnote-border: #d8ecee;
+  --footnote-text: #5c6b6e;
+
   --table-head-bg: #eaf8f9;
   --table-zebra: #f8fdfd;
   --checkbox-border: #8bcdd1;
+  --list-marker: #3db8bf;
+  --img-radius: 10px;
+  --img-shadow: 0 6px 20px rgba(8, 155, 163, 0.09);
 
   --panel-bg: #ffffff;
   --btn-bg: #effafa;
@@ -77,7 +104,19 @@
 }
 
 /* @plume-custom-css */
-:root[data-theme="phycat-mint"] .cm-heading-2 {
-  padding-left: 0.55em;
-  border-left: 4px solid #3db8bf;
+:root[data-theme="phycat-mint"]:not([data-heading-style]) .cm-editor .cm-line.cm-h2,
+:root[data-theme="phycat-mint"][data-heading-style="default"] .cm-editor .cm-line.cm-h2 {
+  padding-left: calc(var(--gutter-x) + 12px);
+}
+:root[data-theme="phycat-mint"]:not([data-heading-style]) .cm-editor .cm-line.cm-h2::after,
+:root[data-theme="phycat-mint"][data-heading-style="default"] .cm-editor .cm-line.cm-h2::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter-x);
+  top: 1.24em;
+  bottom: 0.3em;
+  width: 3.5px;
+  border-radius: 2px;
+  background: #3db8bf;
+  pointer-events: none;
 }

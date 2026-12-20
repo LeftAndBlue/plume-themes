@@ -2,7 +2,7 @@
  * name: Ink Wash（水墨宣纸）
  * name-en: Ink Wash
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: white
  * dark: false
  * tags: light, serif, minimal
@@ -21,6 +21,9 @@
   --chrome-hover: #ddd5c7;
   --chrome-active: #d1c8b8;
   --chrome-border: #d5ccbc;
+  --chrome-text: #2f2c27;
+  --chrome-text-muted: #5d574f;
+  --chrome-text-faint: #8f877b;
 
   --text: #2f2c27;
   --text-muted: #5d574f;
@@ -46,15 +49,39 @@
   --code-bg: #ede7dc;
   --code-text: #8c2f23;
   --code-border: #dad1c2;
+  --fence-bg: #ede7dc;
+  --fence-border: #ddd5c7;
+  --fence-text: #2f2c27;
+  --fence-gutter: #8f877b;
+  --fence-radius: 4px;
+  --fence-shadow: none;
   --chip-bg: #e8e1d5;
 
   --quote-bar: #a63a2b;
   --quote-text: #564f46;
   --quote-bg: #f2ede4;
 
+  --callout-note: #3f5c6e;
+  --callout-tip: #4b6b4f;
+  --callout-important: #72516e;
+  --callout-warning: #9a6324;
+  --callout-caution: #a63a2b;
+
+  --frontmatter-bg: #efeae0;
+  --frontmatter-border: #ddd5c7;
+  --frontmatter-text: #5d574f;
+  --toc-bg: #efeae0;
+  --toc-border: #d5cbb9;
+  --footnote-bg: #efeae0;
+  --footnote-border: #ddd5c7;
+  --footnote-text: #5d574f;
+
   --table-head-bg: #ece6db;
   --table-zebra: #f4f0e8;
   --checkbox-border: #9e9588;
+  --list-marker: #a63a2b;
+  --img-radius: 3px;
+  --img-shadow: 0 2px 12px rgba(47, 44, 39, 0.08);
 
   --panel-bg: #f7f4ee;
   --btn-bg: #efeae0;
@@ -77,9 +104,9 @@
 }
 
 /* @plume-custom-css */
-:root[data-theme="ink-wash"] .cm-heading-1 {
+:root[data-theme="ink-wash"] .cm-editor .cm-line.cm-h1 {
   letter-spacing: 0.04em;
 }
-:root[data-theme="ink-wash"] .cm-quote-line {
+:root[data-theme="ink-wash"] .cm-quote {
   font-style: normal;
 }

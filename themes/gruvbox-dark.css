@@ -2,7 +2,7 @@
  * name: Gruvbox Dark（复古暖暗）
  * name-en: Gruvbox Dark
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: night
  * dark: true
  * tags: dark, warm, retro
@@ -21,6 +21,9 @@
   --chrome-hover: #32302f;
   --chrome-active: #3c3836;
   --chrome-border: #3c3836;
+  --chrome-text: #ebdbb2;
+  --chrome-text-muted: #bdae93;
+  --chrome-text-faint: #928374;
 
   --text: #ebdbb2;
   --text-muted: #bdae93;
@@ -46,15 +49,39 @@
   --code-bg: #1d2021;
   --code-text: #fe8019;
   --code-border: #3c3836;
+  --fence-bg: #1d2021;
+  --fence-border: #3c3836;
+  --fence-text: #ebdbb2;
+  --fence-gutter: #928374;
+  --fence-radius: 6px;
+  --fence-shadow: 0 4px 16px rgba(0, 0, 0, 0.30);
   --chip-bg: #3c3836;
 
   --quote-bar: #d79921;
   --quote-text: #d5c4a1;
   --quote-bg: #232322;
 
+  --callout-note: #83a598;
+  --callout-tip: #b8bb26;
+  --callout-important: #d3869b;
+  --callout-warning: #fabd2f;
+  --callout-caution: #fb4934;
+
+  --frontmatter-bg: #1d2021;
+  --frontmatter-border: #3c3836;
+  --frontmatter-text: #bdae93;
+  --toc-bg: #222222;
+  --toc-border: #3c3836;
+  --footnote-bg: #1d2021;
+  --footnote-border: #3c3836;
+  --footnote-text: #bdae93;
+
   --table-head-bg: #32302f;
   --table-zebra: #262524;
   --checkbox-border: #665c54;
+  --list-marker: #fabd2f;
+  --img-radius: 6px;
+  --img-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
 
   --panel-bg: #282828;
   --btn-bg: #3c3836;

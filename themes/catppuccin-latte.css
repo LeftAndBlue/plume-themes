@@ -2,7 +2,7 @@
  * name: Catppuccin Latte（猫布奇诺·拿铁）
  * name-en: Catppuccin Latte
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: white
  * dark: false
  * tags: light, pastel, coding
@@ -21,6 +21,9 @@
   --chrome-hover: #ccd0da;
   --chrome-active: #bcc0cc;
   --chrome-border: #ccd0da;
+  --chrome-text: #4c4f69;
+  --chrome-text-muted: #5c5f77;
+  --chrome-text-faint: #8c8fa1;
 
   --text: #4c4f69;
   --text-muted: #5c5f77;
@@ -46,15 +49,39 @@
   --code-bg: #e6e9ef;
   --code-text: #8839ef;
   --code-border: #ccd0da;
+  --fence-bg: #e6e9ef;
+  --fence-border: #ccd0da;
+  --fence-text: #4c4f69;
+  --fence-gutter: #8c8fa1;
+  --fence-radius: 10px;
+  --fence-shadow: none;
   --chip-bg: #dce0e8;
 
   --quote-bar: #7287fd;
   --quote-text: #5c5f77;
   --quote-bg: #e6e9ef;
 
+  --callout-note: #1e66f5;
+  --callout-tip: #40a02b;
+  --callout-important: #8839ef;
+  --callout-warning: #df8e1d;
+  --callout-caution: #d20f39;
+
+  --frontmatter-bg: #e6e9ef;
+  --frontmatter-border: #ccd0da;
+  --frontmatter-text: #5c5f77;
+  --toc-bg: #eaedf3;
+  --toc-border: #ccd0da;
+  --footnote-bg: #eaedf3;
+  --footnote-border: #ccd0da;
+  --footnote-text: #5c5f77;
+
   --table-head-bg: #e6e9ef;
   --table-zebra: #eaedf3;
   --checkbox-border: #9ca0b0;
+  --list-marker: #1e66f5;
+  --img-radius: 10px;
+  --img-shadow: 0 4px 18px rgba(76, 79, 105, 0.08);
 
   --panel-bg: #eff1f5;
   --btn-bg: #e6e9ef;

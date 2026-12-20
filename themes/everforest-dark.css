@@ -2,7 +2,7 @@
  * name: Everforest Dark（常青森·深）
  * name-en: Everforest Dark
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: night
  * dark: true
  * tags: dark, warm, reading
@@ -21,6 +21,9 @@
   --chrome-hover: #323c41;
   --chrome-active: #3a454a;
   --chrome-border: #3d484d;
+  --chrome-text: #d3c6aa;
+  --chrome-text-muted: #9da9a0;
+  --chrome-text-faint: #7a8478;
 
   --text: #d3c6aa;
   --text-muted: #9da9a0;
@@ -46,15 +49,39 @@
   --code-bg: #272e33;
   --code-text: #e69875;
   --code-border: #3d484d;
+  --fence-bg: #232a2e;
+  --fence-border: #3d484d;
+  --fence-text: #d3c6aa;
+  --fence-gutter: #7a8478;
+  --fence-radius: 8px;
+  --fence-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
   --chip-bg: #343f44;
 
   --quote-bar: #a7c080;
   --quote-text: #bcc0b2;
   --quote-bg: #293136;
 
+  --callout-note: #7fbbb3;
+  --callout-tip: #a7c080;
+  --callout-important: #d699b6;
+  --callout-warning: #dbbc7f;
+  --callout-caution: #e67e80;
+
+  --frontmatter-bg: #272e33;
+  --frontmatter-border: #3d484d;
+  --frontmatter-text: #9da9a0;
+  --toc-bg: #272e33;
+  --toc-border: #3d484d;
+  --footnote-bg: #272e33;
+  --footnote-border: #3d484d;
+  --footnote-text: #9da9a0;
+
   --table-head-bg: #343f44;
   --table-zebra: #2a3237;
   --checkbox-border: #5a6669;
+  --list-marker: #a7c080;
+  --img-radius: 8px;
+  --img-shadow: 0 6px 22px rgba(0, 0, 0, 0.34);
 
   --panel-bg: #2d353b;
   --btn-bg: #343f44;

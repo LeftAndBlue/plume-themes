@@ -2,7 +2,7 @@
  * name: Tokyo Night（东京之夜）
  * name-en: Tokyo Night
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: night
  * dark: true
  * tags: dark, coding, cool
@@ -21,6 +21,9 @@
   --chrome-hover: #1f2335;
   --chrome-active: #292e42;
   --chrome-border: #292e42;
+  --chrome-text: #c0caf5;
+  --chrome-text-muted: #9aa5ce;
+  --chrome-text-faint: #565f89;
 
   --text: #c0caf5;
   --text-muted: #9aa5ce;
@@ -46,15 +49,39 @@
   --code-bg: #16161e;
   --code-text: #ff9e64;
   --code-border: #292e42;
+  --fence-bg: #16161e;
+  --fence-border: #292e42;
+  --fence-text: #c0caf5;
+  --fence-gutter: #565f89;
+  --fence-radius: 10px;
+  --fence-shadow: 0 6px 22px rgba(10, 11, 18, 0.40);
   --chip-bg: #24283b;
 
   --quote-bar: #7aa2f7;
   --quote-text: #a9b1d6;
   --quote-bg: #161722;
 
+  --callout-note: #7aa2f7;
+  --callout-tip: #9ece6a;
+  --callout-important: #bb9af7;
+  --callout-warning: #e0af68;
+  --callout-caution: #f7768e;
+
+  --frontmatter-bg: #16161e;
+  --frontmatter-border: #292e42;
+  --frontmatter-text: #9aa5ce;
+  --toc-bg: #16161e;
+  --toc-border: #292e42;
+  --footnote-bg: #16161e;
+  --footnote-border: #292e42;
+  --footnote-text: #9aa5ce;
+
   --table-head-bg: #202333;
   --table-zebra: #191a24;
   --checkbox-border: #414868;
+  --list-marker: #7aa2f7;
+  --img-radius: 8px;
+  --img-shadow: 0 6px 24px rgba(10, 11, 18, 0.44);
 
   --panel-bg: #1a1b26;
   --btn-bg: #24283b;

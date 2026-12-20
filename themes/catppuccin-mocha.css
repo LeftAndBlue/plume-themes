@@ -2,7 +2,7 @@
  * name: Catppuccin Mocha（猫布奇诺·摩卡）
  * name-en: Catppuccin Mocha
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: night
  * dark: true
  * tags: dark, pastel, coding
@@ -21,6 +21,9 @@
   --chrome-hover: #1e1e2e;
   --chrome-active: #313244;
   --chrome-border: #313244;
+  --chrome-text: #cdd6f4;
+  --chrome-text-muted: #a6adc8;
+  --chrome-text-faint: #6c7086;
 
   --text: #cdd6f4;
   --text-muted: #a6adc8;
@@ -46,15 +49,39 @@
   --code-bg: #181825;
   --code-text: #f38ba8;
   --code-border: #313244;
+  --fence-bg: #181825;
+  --fence-border: #313244;
+  --fence-text: #cdd6f4;
+  --fence-gutter: #6c7086;
+  --fence-radius: 10px;
+  --fence-shadow: 0 6px 20px rgba(17, 17, 27, 0.35);
   --chip-bg: #313244;
 
   --quote-bar: #cba6f7;
   --quote-text: #bac2de;
   --quote-bg: #181825;
 
+  --callout-note: #89b4fa;
+  --callout-tip: #a6e3a1;
+  --callout-important: #cba6f7;
+  --callout-warning: #f9e2af;
+  --callout-caution: #f38ba8;
+
+  --frontmatter-bg: #181825;
+  --frontmatter-border: #313244;
+  --frontmatter-text: #a6adc8;
+  --toc-bg: #181825;
+  --toc-border: #313244;
+  --footnote-bg: #181825;
+  --footnote-border: #313244;
+  --footnote-text: #a6adc8;
+
   --table-head-bg: #242436;
   --table-zebra: #1c1c2b;
   --checkbox-border: #585b70;
+  --list-marker: #cba6f7;
+  --img-radius: 10px;
+  --img-shadow: 0 6px 24px rgba(17, 17, 27, 0.42);
 
   --panel-bg: #1e1e2e;
   --btn-bg: #313244;

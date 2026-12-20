@@ -2,7 +2,7 @@
  * name: Cyber Ink（赛博墨夜）
  * name-en: Cyber Ink
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: night
  * dark: true
  * tags: dark, coding, vibrant
@@ -21,6 +21,9 @@
   --chrome-hover: #141a24;
   --chrome-active: #1b2330;
   --chrome-border: #202a38;
+  --chrome-text: #d6e2f0;
+  --chrome-text-muted: #8ea0b8;
+  --chrome-text-faint: #526175;
 
   --text: #d6e2f0;
   --text-muted: #8ea0b8;
@@ -46,15 +49,39 @@
   --code-bg: #0b0f16;
   --code-text: #f472b6;
   --code-border: #1f2b3a;
+  --fence-bg: #0a0e15;
+  --fence-border: #1e2836;
+  --fence-text: #d6e2f0;
+  --fence-gutter: #526175;
+  --fence-radius: 8px;
+  --fence-shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
   --chip-bg: #17202d;
 
   --quote-bar: #22d3ee;
   --quote-text: #a5b8d0;
   --quote-bg: #121822;
 
+  --callout-note: #22d3ee;
+  --callout-tip: #4ade80;
+  --callout-important: #f472b6;
+  --callout-warning: #fb923c;
+  --callout-caution: #fb7185;
+
+  --frontmatter-bg: #0b0e14;
+  --frontmatter-border: #1e2836;
+  --frontmatter-text: #8ea0b8;
+  --toc-bg: #0b0e14;
+  --toc-border: #1e2836;
+  --footnote-bg: #0b0e14;
+  --footnote-border: #1e2836;
+  --footnote-text: #8ea0b8;
+
   --table-head-bg: #151d29;
   --table-zebra: #0d1118;
   --checkbox-border: #3a4c66;
+  --list-marker: #22d3ee;
+  --img-radius: 8px;
+  --img-shadow: 0 6px 24px rgba(0, 0, 0, 0.46);
 
   --panel-bg: #10151e;
   --btn-bg: #17202d;
@@ -77,8 +104,19 @@
 }
 
 /* @plume-custom-css */
-:root[data-theme="cyber-ink"] .cm-heading-2 {
-  color: #e2e8f0;
-  border-left: 3px solid #22d3ee;
-  padding-left: 0.55em;
+:root[data-theme="cyber-ink"]:not([data-heading-style]) .cm-editor .cm-line.cm-h2,
+:root[data-theme="cyber-ink"][data-heading-style="default"] .cm-editor .cm-line.cm-h2 {
+  padding-left: calc(var(--gutter-x) + 12px);
+}
+:root[data-theme="cyber-ink"]:not([data-heading-style]) .cm-editor .cm-line.cm-h2::after,
+:root[data-theme="cyber-ink"][data-heading-style="default"] .cm-editor .cm-line.cm-h2::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter-x);
+  top: 1.24em;
+  bottom: 0.3em;
+  width: 3px;
+  border-radius: 2px;
+  background: #22d3ee;
+  pointer-events: none;
 }

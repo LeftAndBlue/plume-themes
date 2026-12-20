@@ -2,7 +2,7 @@
  * name: Purple（紫韵）
  * name-en: Purple
  * author: hliu202 (Typora Port)
- * version: 1.0.0
+ * version: 1.1.0
  * base: white
  * dark: false
  * tags: light, typora, purple, classic
@@ -21,6 +21,9 @@
   --chrome-hover: #eae5f5;
   --chrome-active: #dfd8ef;
   --chrome-border: #e5dff0;
+  --chrome-text: #3a3247;
+  --chrome-text-muted: #666666;
+  --chrome-text-faint: #888888;
 
   --text: #444444;
   --text-muted: #666666;
@@ -46,15 +49,39 @@
   --code-bg: #f4f2f9;
   --code-text: #745fb5;
   --code-border: #e5dff2;
+  --fence-bg: #f6f4fa;
+  --fence-border: #e5dff2;
+  --fence-text: #3a3432;
+  --fence-gutter: #9daab6;
+  --fence-radius: 10px;
+  --fence-shadow: 0 4px 16px rgba(128, 100, 169, 0.07);
   --chip-bg: #f2eff8;
 
   --quote-bar: #745fb5;
   --quote-text: #625a70;
   --quote-bg: #f9f7fc;
 
+  --callout-note: #0451a5;
+  --callout-tip: #2aa899;
+  --callout-important: #8064a9;
+  --callout-warning: #d4880f;
+  --callout-caution: #c9465b;
+
+  --frontmatter-bg: #f7f5fb;
+  --frontmatter-border: #e5dff2;
+  --frontmatter-text: #625a70;
+  --toc-bg: #f9f7fc;
+  --toc-border: #dfd8ef;
+  --footnote-bg: #f9f7fc;
+  --footnote-border: #e5dff2;
+  --footnote-text: #666666;
+
   --table-head-bg: #f4f2f9;
   --table-zebra: #fbfafd;
   --checkbox-border: #b8add0;
+  --list-marker: #8064a9;
+  --img-radius: 10px;
+  --img-shadow: 0 6px 20px rgba(128, 100, 169, 0.09);
 
   --panel-bg: #ffffff;
   --btn-bg: #f6f4fa;

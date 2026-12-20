@@ -2,7 +2,7 @@
  * name: Mdmdt Dark（极简暗夜）
  * name-en: Mdmdt Dark
  * author: cayxc (Typora Port)
- * version: 1.1.0
+ * version: 1.2.0
  * base: night
  * dark: true
  * tags: dark, typora, minimal, coding
@@ -21,6 +21,9 @@
   --chrome-hover: #282a32;
   --chrome-active: #31343e;
   --chrome-border: #33363f;
+  --chrome-text: #d0d0d0;
+  --chrome-text-muted: #98a0ad;
+  --chrome-text-faint: #667c89;
 
   --text: #d0d0d0;
   --text-muted: #98a0ad;
@@ -46,6 +49,12 @@
   --code-bg: #24262e;
   --code-text: #bbc7fd;
   --code-border: #363944;
+  --fence-bg: #22242c;
+  --fence-border: #353840;
+  --fence-text: #d0d0d0;
+  --fence-gutter: #667c89;
+  --fence-radius: 8px;
+  --fence-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
   --chip-bg: #282a32;
 
   --quote-bar: #3e69d7;
@@ -75,6 +84,9 @@
   --table-head-bg: #252730;
   --table-zebra: #1f2026;
   --checkbox-border: #525866;
+  --list-marker: #5b82ea;
+  --img-radius: 6px;
+  --img-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
 
   --panel-bg: #202127;
   --btn-bg: #282a32;

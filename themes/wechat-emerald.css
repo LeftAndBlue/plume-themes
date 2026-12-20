@@ -2,7 +2,7 @@
  * name: WeChat Emerald（青翠公众号）
  * name-en: WeChat Emerald
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: white
  * dark: false
  * tags: light, wechat, fresh
@@ -21,6 +21,9 @@
   --chrome-hover: #dfeee6;
   --chrome-active: #d1e6da;
   --chrome-border: #d4e6dc;
+  --chrome-text: #243830;
+  --chrome-text-muted: #586f65;
+  --chrome-text-faint: #8aa096;
 
   --text: #2c3a34;
   --text-muted: #586f65;
@@ -46,15 +49,39 @@
   --code-bg: #f3f9f6;
   --code-text: #067a52;
   --code-border: #d9ebe2;
+  --fence-bg: #f2f9f6;
+  --fence-border: #d4e8de;
+  --fence-text: #2c3a34;
+  --fence-gutter: #8aa096;
+  --fence-radius: 10px;
+  --fence-shadow: 0 4px 14px rgba(7, 163, 109, 0.06);
   --chip-bg: #e8f4ee;
 
   --quote-bar: #07a36d;
   --quote-text: #456155;
   --quote-bg: #f4faf7;
 
+  --callout-note: #0e7490;
+  --callout-tip: #07a36d;
+  --callout-important: #6d28d9;
+  --callout-warning: #b45309;
+  --callout-caution: #d64545;
+
+  --frontmatter-bg: #f4faf7;
+  --frontmatter-border: #dcebe3;
+  --frontmatter-text: #586f65;
+  --toc-bg: #f4faf7;
+  --toc-border: #d2e6dc;
+  --footnote-bg: #f4faf7;
+  --footnote-border: #dcebe3;
+  --footnote-text: #586f65;
+
   --table-head-bg: #eaf5ef;
   --table-zebra: #f8fcfa;
   --checkbox-border: #9bc0af;
+  --list-marker: #07a36d;
+  --img-radius: 10px;
+  --img-shadow: 0 6px 20px rgba(7, 163, 109, 0.09);
 
   --panel-bg: #ffffff;
   --btn-bg: #f0f8f4;
@@ -77,7 +104,19 @@
 }
 
 /* @plume-custom-css */
-:root[data-theme="wechat-emerald"] .cm-heading-2 {
-  padding-left: 0.55em;
-  border-left: 4px solid #07a36d;
+:root[data-theme="wechat-emerald"]:not([data-heading-style]) .cm-editor .cm-line.cm-h2,
+:root[data-theme="wechat-emerald"][data-heading-style="default"] .cm-editor .cm-line.cm-h2 {
+  padding-left: calc(var(--gutter-x) + 12px);
+}
+:root[data-theme="wechat-emerald"]:not([data-heading-style]) .cm-editor .cm-line.cm-h2::after,
+:root[data-theme="wechat-emerald"][data-heading-style="default"] .cm-editor .cm-line.cm-h2::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter-x);
+  top: 1.24em;
+  bottom: 0.3em;
+  width: 3.5px;
+  border-radius: 2px;
+  background: #07a36d;
+  pointer-events: none;
 }

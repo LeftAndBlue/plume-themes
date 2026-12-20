@@ -2,7 +2,7 @@
  * name: Dracula（德古拉）
  * name-en: Dracula
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: night
  * dark: true
  * tags: dark, coding, vibrant
@@ -21,6 +21,9 @@
   --chrome-hover: #2d2f3f;
   --chrome-active: #383a4d;
   --chrome-border: #3a3d52;
+  --chrome-text: #f8f8f2;
+  --chrome-text-muted: #bfc5dc;
+  --chrome-text-faint: #6272a4;
 
   --text: #f8f8f2;
   --text-muted: #bfc5dc;
@@ -46,15 +49,39 @@
   --code-bg: #21222c;
   --code-text: #50fa7b;
   --code-border: #3a3d52;
+  --fence-bg: #21222c;
+  --fence-border: #3a3d52;
+  --fence-text: #f8f8f2;
+  --fence-gutter: #6272a4;
+  --fence-radius: 8px;
+  --fence-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
   --chip-bg: #44475a;
 
   --quote-bar: #bd93f9;
   --quote-text: #d6daf0;
   --quote-bg: #222430;
 
+  --callout-note: #8be9fd;
+  --callout-tip: #50fa7b;
+  --callout-important: #bd93f9;
+  --callout-warning: #ffb86c;
+  --callout-caution: #ff5555;
+
+  --frontmatter-bg: #21222c;
+  --frontmatter-border: #3a3d52;
+  --frontmatter-text: #bfc5dc;
+  --toc-bg: #21222c;
+  --toc-border: #3a3d52;
+  --footnote-bg: #21222c;
+  --footnote-border: #3a3d52;
+  --footnote-text: #bfc5dc;
+
   --table-head-bg: #313344;
   --table-zebra: #252733;
   --checkbox-border: #6272a4;
+  --list-marker: #ff79c6;
+  --img-radius: 8px;
+  --img-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
 
   --panel-bg: #282a36;
   --btn-bg: #44475a;

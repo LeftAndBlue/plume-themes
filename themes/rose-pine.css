@@ -2,7 +2,7 @@
  * name: Rosé Pine（玫瑰松·暗夜）
  * name-en: Rosé Pine
  * author: Plume Team
- * version: 1.0.0
+ * version: 1.1.0
  * base: night
  * dark: true
  * tags: dark, warm, writing
@@ -21,6 +21,9 @@
   --chrome-hover: #21202e;
   --chrome-active: #2a273f;
   --chrome-border: #2e2b42;
+  --chrome-text: #e0def4;
+  --chrome-text-muted: #a6a3bd;
+  --chrome-text-faint: #6e6a86;
 
   --text: #e0def4;
   --text-muted: #a6a3bd;
@@ -46,15 +49,39 @@
   --code-bg: #1f1d2e;
   --code-text: #ebbcba;
   --code-border: #312f44;
+  --fence-bg: #1f1d2e;
+  --fence-border: #2e2b42;
+  --fence-text: #e0def4;
+  --fence-gutter: #6e6a86;
+  --fence-radius: 10px;
+  --fence-shadow: 0 6px 22px rgba(15, 13, 24, 0.38);
   --chip-bg: #26233a;
 
   --quote-bar: #ebbcba;
   --quote-text: #c2bfd8;
   --quote-bg: #1d1b2b;
 
+  --callout-note: #31748f;
+  --callout-tip: #9ccfd8;
+  --callout-important: #c4a7e7;
+  --callout-warning: #f6c177;
+  --callout-caution: #eb6f92;
+
+  --frontmatter-bg: #1f1d2e;
+  --frontmatter-border: #2e2b42;
+  --frontmatter-text: #a6a3bd;
+  --toc-bg: #1f1d2e;
+  --toc-border: #2e2b42;
+  --footnote-bg: #1f1d2e;
+  --footnote-border: #2e2b42;
+  --footnote-text: #a6a3bd;
+
   --table-head-bg: #222033;
   --table-zebra: #1b1928;
   --checkbox-border: #524f67;
+  --list-marker: #c4a7e7;
+  --img-radius: 10px;
+  --img-shadow: 0 6px 24px rgba(15, 13, 24, 0.42);
 
   --panel-bg: #1f1d2e;
   --btn-bg: #26233a;
