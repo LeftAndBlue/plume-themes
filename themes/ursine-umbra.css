@@ -2,7 +2,7 @@
  * name: Ursine Umbra（熊影暗夜）
  * name-en: Ursine Umbra
  * author: noatpad (Typora Port)
- * version: 1.0.0
+ * version: 1.1.0
  * base: night
  * dark: true
  * tags: dark, typora, writing, bear
@@ -21,6 +21,9 @@
   --chrome-hover: #353538;
   --chrome-active: #3f4044;
   --chrome-border: #19191c;
+  --chrome-text: #dddddd;
+  --chrome-text-muted: #9da3ae;
+  --chrome-text-faint: #757575;
 
   --text: #dddddd;
   --text-muted: #9da3ae;
@@ -46,11 +49,30 @@
   --code-bg: #282a36;
   --code-text: #6bcafb;
   --code-border: rgba(255, 255, 255, 0.14);
+  --fence-bg: #282a36;
+  --fence-border: rgba(255, 255, 255, 0.15);
+  --fence-text: #f8f8f2;
+  --fence-gutter: #6d8a88;
   --chip-bg: #2d3034;
 
   --quote-bar: #428bca;
   --quote-text: #888e9c;
   --quote-bg: #232528;
+
+  --callout-note: #6bcafb;
+  --callout-tip: #50fa7b;
+  --callout-important: #bd93f9;
+  --callout-warning: #f1fa8c;
+  --callout-caution: #ff6b6b;
+
+  --frontmatter-bg: #252729;
+  --frontmatter-border: #34373a;
+  --frontmatter-text: #9da3ae;
+  --toc-bg: #252729;
+  --toc-border: #34373a;
+  --footnote-bg: #17191b;
+  --footnote-border: #34373a;
+  --footnote-text: #9da3ae;
 
   --table-head-bg: #343639;
   --table-zebra: #222426;

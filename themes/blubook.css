@@ -2,12 +2,12 @@
  * name: Blubook（蓝书）
  * name-en: Blubook
  * author: HanryYu (Typora Port)
- * version: 1.0.0
+ * version: 1.1.0
  * base: white
  * dark: false
  * tags: light, typora, clean, blue
- * description: 移植自 Typora 经典主题 Blubook，净白扁平纸面搭配蔚蓝链接与柔和琥珀高亮。
- * description-en: Ported from the classic Typora Blubook theme featuring flat white paper, azure links, and crisp structure.
+ * description: 移植自 Typora 经典主题 Blubook，还原净白正文、深藏蓝侧栏与深蓝代码块的经典对比。
+ * description-en: Ported from the classic Typora Blubook theme with crisp white paper, deep navy sidebar, and dark navy code blocks.
  * license: Apache-2.0
  */
 :root[data-theme="blubook"] {
@@ -17,10 +17,13 @@
 
   --bg: #ffffff;
   --bg-soft: #f5f7f9;
-  --chrome-bg: #eaf0f6;
-  --chrome-hover: #dce5f0;
-  --chrome-active: #cedbe9;
-  --chrome-border: #d5e0ec;
+  --chrome-bg: #183055;
+  --chrome-hover: #243e66;
+  --chrome-active: #2f4566;
+  --chrome-border: #253d63;
+  --chrome-text: #eef4fc;
+  --chrome-text-muted: #b8c9e0;
+  --chrome-text-faint: #849ab8;
 
   --text: #242a31;
   --text-muted: #5d6670;
@@ -44,13 +47,32 @@
   --match-bg-strong: rgba(248, 192, 116, 0.52);
 
   --code-bg: #f5f7f9;
-  --code-text: #183055;
+  --code-text: #3884fe;
   --code-border: #e2e8ef;
+  --fence-bg: #183055;
+  --fence-border: #243e66;
+  --fence-text: #f8f8f2;
+  --fence-gutter: #7f95b5;
   --chip-bg: #eef2f6;
 
   --quote-bar: #3884fe;
   --quote-text: #5d5d5d;
   --quote-bg: #f6f9fb;
+
+  --callout-note: #3884fe;
+  --callout-tip: #0f8a5f;
+  --callout-important: #8250df;
+  --callout-warning: #e5a94c;
+  --callout-caution: #db2d20;
+
+  --frontmatter-bg: #f5f7f9;
+  --frontmatter-border: #e2e8ef;
+  --frontmatter-text: #5d6670;
+  --toc-bg: #f6f9fb;
+  --toc-border: #d5e0ec;
+  --footnote-bg: #f6f9fb;
+  --footnote-border: #e6ecf1;
+  --footnote-text: #5d6670;
 
   --table-head-bg: #eff4f9;
   --table-zebra: #f9fbfd;
@@ -65,15 +87,15 @@
   --danger: #db2d20;
   --danger-soft: #fdeeee;
 
-  --syn-keyword: #8250df;
-  --syn-name: #242a31;
-  --syn-func: #3884fe;
-  --syn-const: #b45309;
-  --syn-type: #0e7490;
-  --syn-op: #0284c7;
-  --syn-comment: #8c9aa8;
-  --syn-string: #0f8a5f;
-  --syn-invalid: #db2d20;
+  --syn-keyword: #c792ea;
+  --syn-name: #f8f8f2;
+  --syn-func: #82aaff;
+  --syn-const: #f78c6c;
+  --syn-type: #80cbc4;
+  --syn-op: #89ddff;
+  --syn-comment: #7f95b5;
+  --syn-string: #c3e88d;
+  --syn-invalid: #ff5370;
 }
 
 /* @plume-custom-css */

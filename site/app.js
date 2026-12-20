@@ -113,7 +113,7 @@ function buildSpecimenHtml(th) {
       <p class="thumb-p">好的主题不会喧宾夺主，让 <span style="color:${escapeHtml(p.accent)}">链接</span>、<mark style="background:${escapeHtml(p.markBg || 'rgba(255,226,120,0.35)')}">高亮</mark> 与 <code style="background:${escapeHtml(p.codeBg)};color:${escapeHtml(p.codeText)}">code()</code> 自然呼吸。</p>
       <div class="thumb-h2${isBar ? ' is-bar' : ''}" style="color:${escapeHtml(p.heading)};border-left-color:${escapeHtml(p.accent)}">排版与代码</div>
       <div class="thumb-quote" style="border-left-color:${escapeHtml(p.quoteBar)};background:${escapeHtml(p.quoteBg)};color:${escapeHtml(p.textMuted)}">安静、清晰、克制的 Markdown 写作体验。</div>
-      <div class="thumb-code" style="background:${escapeHtml(p.codeBg)};border-color:${escapeHtml(p.border)};color:${escapeHtml(p.text)}"><span style="color:${escapeHtml(p.synKeyword)}">const</span> <span style="color:${escapeHtml(p.synFunc)}">theme</span> = <span style="color:${escapeHtml(p.synString)}">"${escapeHtml(th.id)}"</span>;
+      <div class="thumb-code" style="background:${escapeHtml(p.fenceBg || p.codeBg)};border-color:${escapeHtml(p.fenceBorder || p.border)};color:${escapeHtml(p.fenceText || p.text)}"><span style="color:${escapeHtml(p.synKeyword)}">const</span> <span style="color:${escapeHtml(p.synFunc)}">theme</span> = <span style="color:${escapeHtml(p.synString)}">"${escapeHtml(th.id)}"</span>;
 <span style="color:${escapeHtml(p.synComment)}">// Plume single-file theme</span></div>
     </div>
   `;

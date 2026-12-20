@@ -564,14 +564,14 @@ a {
 .doc-paper pre {
   margin: 16px 0;
   padding: 14px 16px;
-  background: var(--code-bg);
-  border: 1px solid var(--code-border, var(--border));
+  background: var(--fence-bg, var(--code-bg));
+  border: 1px solid var(--fence-border, var(--code-border, var(--border)));
   border-radius: 6px;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.6;
-  color: var(--syn-name, var(--text));
+  color: var(--fence-text, var(--syn-name, var(--text)));
 }
 
 .doc-paper pre code {

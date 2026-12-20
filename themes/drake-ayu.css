@@ -2,7 +2,7 @@
  * name: Drake Ayu（阿玉暗夜）
  * name-en: Drake Ayu
  * author: liangjingkanji (Typora Port)
- * version: 1.0.0
+ * version: 1.1.0
  * base: night
  * dark: true
  * tags: dark, typora, coding, warm
@@ -46,11 +46,30 @@
   --code-bg: #151924;
   --code-text: #ffcc66;
   --code-border: #262b3a;
+  --fence-bg: #151924;
+  --fence-border: #262b3a;
+  --fence-text: #b0b1ac;
+  --fence-gutter: #5c6773;
   --chip-bg: #262b3a;
 
   --quote-bar: #fcc65c;
   --quote-text: #b0b1ac;
   --quote-bg: rgba(255, 204, 102, 0.06);
+
+  --callout-note: #6897bb;
+  --callout-tip: #9cc16b;
+  --callout-important: #9876aa;
+  --callout-warning: #fcc65c;
+  --callout-caution: #d1675a;
+
+  --frontmatter-bg: #151924;
+  --frontmatter-border: #262b3a;
+  --frontmatter-text: #676773;
+  --toc-bg: #1a1e29;
+  --toc-border: #2c3140;
+  --footnote-bg: #151924;
+  --footnote-border: #262b3a;
+  --footnote-text: #8a8d89;
 
   --table-head-bg: #1a1e29;
   --table-zebra: #1d212c;
