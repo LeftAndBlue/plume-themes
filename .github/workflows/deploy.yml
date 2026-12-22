@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,6 +30,49 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build registry & static site
         run: npm run build
+      - name: Sync registry.json to main if changed
+        id: sync_registry
+        run: |
+          CHANGED=$(node --input-type=module -e '
+            import fs from "node:fs";
+            import { execSync } from "node:child_process";
+            const strip = (raw) => {
+              const { generatedAt, ...rest } = JSON.parse(raw);
+              return JSON.stringify(rest);
+            };
+            let prev = "";
+            try {
+              prev = execSync("git show HEAD:registry.json", { encoding: "utf8" });
+            } catch {}
+            const next = fs.readFileSync("registry.json", "utf8");
+            process.stdout.write(prev && strip(prev) === strip(next) ? "false" : "true");
+          ')
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+          if [ "$CHANGED" = "true" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add registry.json
+            git commit -m "chore(registry): auto-update registry.json [skip ci]"
+            git push origin HEAD:main
+          else
+            git checkout -- registry.json
+          fi
+      - name: Purge jsDelivr CDN cache
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.sync_registry.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          purge_url() {
+            local rel="$1"
+            local url="https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/${rel}"
+            echo "Purging ${url}"
+            curl -fsS --max-time 15 -w "\nHTTP %{http_code}\n" "${url}"
+          }
+          purge_url "registry.json"
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'themes/*.css' | while IFS= read -r file; do
+              [ -n "$file" ] && purge_url "$file"
+            done
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
