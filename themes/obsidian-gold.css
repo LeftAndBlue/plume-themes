@@ -1,0 +1,411 @@
+/* @plume-theme
+ * name: 曜金
+ * name-en: Obsidian Gold
+ * author: Elysia
+ * version: 1.0.0
+ * base: night
+ * dark: true
+ * tags: dark, gold, elegant, classic
+ * description: 以曜石黑、香槟金与象牙白为主色调的深色书写主题，适合长时间阅读、学习与写作。
+ * description-en: A refined dark writing theme with obsidian black, champagne gold, and ivory, designed for long-form reading and writing.
+ */
+:root[data-theme="obsidian-gold"] {
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-body);
+  --h1-align: left;
+  --bg: #111110;
+  --bg-soft: #1C1B18;
+  --chrome-bg: #171613;
+  --chrome-hover: #252017;
+  --chrome-active: #30271D;
+  --chrome-border: #655437;
+  --chrome-text: #D4B678;
+  --chrome-text-muted: #A49A86;
+  --chrome-text-faint: #8D8678;
+  --text: #E8E1D2;
+  --text-muted: #A49A86;
+  --text-faint: #87837b;
+  --heading: #D4B678;
+  --strong: #f0ece2;
+  --border: #655437;
+  --border-strong: #8D754A;
+  --hover-bg: #252017;
+  --active-bg: #30271D;
+  --accent: #E5C88B;
+  --accent-soft: rgba(229, 200, 139, 0.16);
+  --accent-underline: rgba(229, 200, 139, 0.38);
+  --sel-bg: rgba(229, 200, 139, 0.24);
+  --caret: #E5C88B;
+  --match-bg: #514121;
+  --match-border: #B89A5E;
+  --match-bg-strong: #6B5428;
+  --code-bg: #29241B;
+  --code-text: #E5C88B;
+  --code-border: #655437;
+  --fence-bg: #1C1B18;
+  --fence-border: #393329;
+  --fence-text: #E8E1D2;
+  --fence-gutter: #8D8678;
+  --fence-radius: 8px;
+  --fence-shadow: none;
+  --chip-bg: #1C1B18;
+  --quote-bar: #B89A5E;
+  --quote-text: #C4B8A0;
+  --quote-bg: #201D17;
+  --callout-note: #B1A38B;
+  --callout-tip: #91A68C;
+  --callout-important: #D4B678;
+  --callout-warning: #D9A05B;
+  --callout-caution: #C77D76;
+  --frontmatter-bg: #1C1B18;
+  --frontmatter-border: #393329;
+  --frontmatter-text: #C4B8A0;
+  --toc-bg: #1C1B18;
+  --toc-border: #393329;
+  --footnote-bg: #1C1B18;
+  --footnote-border: #655437;
+  --footnote-text: #C4B8A0;
+  --table-head-bg: #29241B;
+  --table-zebra: #181817;
+  --checkbox-border: #655437;
+  --list-marker: #B89A5E;
+  --img-radius: 8px;
+  --img-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);
+  --panel-bg: #111110;
+  --btn-bg: #1C1B18;
+  --scrollbar: #393329;
+  --scrollbar-hover: #555047;
+  --mark-bg: #514121;
+  --danger: #C77D76;
+  --danger-soft: #392321;
+  --syn-keyword: #D4B678;
+  --syn-name: #E8E1D2;
+  --syn-func: #EBD19A;
+  --syn-const: #D8A17B;
+  --syn-type: #C2ACCB;
+  --syn-op: #C4B8A0;
+  --syn-comment: #8D8678;
+  --syn-string: #A3B59A;
+  --syn-invalid: #C77D76;
+  --og-bg: #111110;
+  --og-surface: #1C1B18;
+  --og-chrome: #171613;
+  --og-text: #E8E1D2;
+  --og-muted: #A49A86;
+  --og-heading: #D4B678;
+  --og-accent: #E5C88B;
+  --og-border: #655437;
+  --og-inline-bg: #29241B;
+  --og-quote-bg: #201D17;
+  --og-quote-line: #B89A5E;
+  --og-quote-text: #C4B8A0;
+  --og-mark: #514121;
+  --og-note: #B1A38B;
+  --og-tip: #91A68C;
+  --og-important: #D4B678;
+  --og-warning: #D9A05B;
+  --og-caution: #C77D76;
+  --og-keyword: #D4B678;
+  --og-function: #EBD19A;
+  --og-string: #A3B59A;
+  --og-number: #D8A17B;
+  --og-type: #C2ACCB;
+  --og-operator: #C4B8A0;
+  --og-comment: #8D8678;
+  --og-callout: var(--og-note);
+}
+
+/* @plume-custom-css */
+/* Theme-specific refinements. */
+
+
+
+
+/* Editor and Markdown preview */
+:root[data-theme="obsidian-gold"] :is(.cm-editor, .cm-content, .markdown-body, .markdown-preview,
+    .markdown-preview-view, .markdown-rendered, .editor-preview,
+    .theme-preview, .prose) {
+  background-color: var(--og-bg) !important;
+  color: var(--og-text) !important;
+}
+
+:root[data-theme="obsidian-gold"] .cm-editor .cm-scroller {
+  color: var(--og-text) !important;
+  background-color: var(--og-bg) !important;
+}
+
+:root[data-theme="obsidian-gold"] .cm-editor .cm-content,
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) {
+  caret-color: var(--og-accent);
+}
+
+:root[data-theme="obsidian-gold"] .cm-editor .cm-cursor,
+:root[data-theme="obsidian-gold"] .cm-editor .cm-dropCursor {
+  border-left-color: var(--og-accent) !important;
+}
+
+:root[data-theme="obsidian-gold"] .cm-editor .cm-gutters {
+  background-color: var(--og-chrome) !important;
+  color: var(--og-muted) !important;
+  border-right: 1px solid var(--og-border) !important;
+}
+
+:root[data-theme="obsidian-gold"] .cm-editor .cm-activeLine,
+:root[data-theme="obsidian-gold"] .cm-editor .cm-activeLineGutter {
+  background-color: var(--og-surface) !important;
+}
+
+:root[data-theme="obsidian-gold"] .cm-editor .cm-selectionBackground,
+:root[data-theme="obsidian-gold"] .cm-editor.cm-focused .cm-selectionBackground,
+:root[data-theme="obsidian-gold"] .cm-editor .cm-content ::selection,
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) ::selection {
+  background-color: var(--og-mark) !important;
+  color: var(--og-text) !important;
+}
+
+/* Heading, body and links */
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-preview-view,
+    .markdown-rendered, .editor-preview, .theme-preview, .prose,
+    .cm-editor) :is(h1, h2, h3, h4, h5, h6),
+:root[data-theme="obsidian-gold"] .cm-editor .cm-line:is(.cm-h1, .cm-h2, .cm-h3, .cm-h4, .cm-h5, .cm-h6),
+:root[data-theme="obsidian-gold"] .cm-editor :is(.cm-header, .tok-heading, .tok-heading1, .tok-heading2,
+              .tok-heading3, .tok-heading4, .tok-heading5, .tok-heading6) {
+  color: var(--og-heading) !important;
+  letter-spacing: 0.02em;
+}
+
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) h1 {
+  text-align: left;
+}
+
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) :is(strong, b),
+:root[data-theme="obsidian-gold"] .cm-editor :is(.cm-strong, .tok-strong) {
+  color: var(--og-text) !important;
+}
+
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) a,
+:root[data-theme="obsidian-gold"] .cm-editor :is(.cm-link, .cm-url, .tok-link, .tok-url) {
+  color: var(--og-accent) !important;
+  text-decoration-color: var(--og-quote-line);
+}
+
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) :is(small, figcaption),
+:root[data-theme="obsidian-gold"] .cm-editor .cm-placeholder {
+  color: var(--og-muted) !important;
+}
+
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) hr {
+  border: 0;
+  border-top: 1px solid var(--og-border);
+}
+
+/* Inline code and fenced code */
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-preview-view,
+    .markdown-rendered, .editor-preview, .theme-preview, .prose)
+    :not(pre) > code,
+:root[data-theme="obsidian-gold"] .cm-editor :is(.cm-inline-code, .cm-inlineCode, .cm-formatting-code,
+              .tok-monospace) {
+  background-color: var(--og-inline-bg) !important;
+  color: var(--og-accent) !important;
+  border-radius: 3px;
+}
+
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-preview-view,
+    .markdown-rendered, .editor-preview, .theme-preview, .prose)
+    :is(pre, .code-block),
+:root[data-theme="obsidian-gold"] .cm-editor :is(.cm-codeblock, .cm-code-block, .cm-fenced-code) {
+  background-color: var(--og-surface) !important;
+  color: var(--og-text) !important;
+  border-color: var(--og-border) !important;
+}
+
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) pre code {
+  background: transparent !important;
+  color: inherit;
+}
+
+/* Quotes and text highlighting */
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-preview-view,
+    .markdown-rendered, .editor-preview, .theme-preview, .prose) blockquote,
+:root[data-theme="obsidian-gold"] .cm-editor :is(.cm-blockquote, .cm-quote-block) {
+  color: var(--og-quote-text) !important;
+  background-color: var(--og-quote-bg) !important;
+  border-left: 3px solid var(--og-quote-line) !important;
+}
+
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) mark,
+:root[data-theme="obsidian-gold"] .cm-editor :is(.cm-highlight, .tok-highlight) {
+  color: var(--og-text) !important;
+  background-color: var(--og-mark) !important;
+}
+
+/* Tables */
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) :is(table, th, td) {
+  border-color: var(--og-border) !important;
+}
+
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) th {
+  background-color: var(--og-inline-bg) !important;
+  color: var(--og-heading) !important;
+}
+
+:root[data-theme="obsidian-gold"] :is(.markdown-body, .markdown-preview, .markdown-rendered,
+    .editor-preview, .theme-preview, .prose) td {
+  background-color: var(--og-bg) !important;
+  color: var(--og-text) !important;
+}
+
+/* Callouts: keep semantic distinction in muted tones */
+:root[data-theme="obsidian-gold"] :is(.callout[data-callout="note"], .markdown-alert-note, .callout-note) {
+  --og-callout: var(--og-note);
+}
+:root[data-theme="obsidian-gold"] :is(.callout[data-callout="tip"], .markdown-alert-tip, .callout-tip) {
+  --og-callout: var(--og-tip);
+}
+:root[data-theme="obsidian-gold"] :is(.callout[data-callout="important"], .markdown-alert-important, .callout-important) {
+  --og-callout: var(--og-important);
+}
+:root[data-theme="obsidian-gold"] :is(.callout[data-callout="warning"], .markdown-alert-warning, .callout-warning) {
+  --og-callout: var(--og-warning);
+}
+:root[data-theme="obsidian-gold"] :is(.callout[data-callout="caution"], .markdown-alert-caution, .callout-caution) {
+  --og-callout: var(--og-caution);
+}
+
+:root[data-theme="obsidian-gold"] :is(.callout, .markdown-alert, .callout-note, .callout-tip,
+    .callout-important, .callout-warning, .callout-caution) {
+  background-color: var(--og-surface) !important;
+  border-left: 3px solid var(--og-callout, var(--og-note)) !important;
+  color: var(--og-text) !important;
+}
+
+:root[data-theme="obsidian-gold"] :is(.callout-title, .markdown-alert-title) {
+  color: var(--og-callout, var(--og-note)) !important;
+}
+
+/* Syntax coloring: CodeMirror, hljs and Prism class conventions */
+:root[data-theme="obsidian-gold"] :is(.cm-editor, pre, .code-block) :is(.cm-keyword, .tok-keyword,
+    .hljs-keyword, .token.keyword, .token.control) {
+  color: var(--og-keyword) !important;
+}
+:root[data-theme="obsidian-gold"] :is(.cm-editor, pre, .code-block) :is(.cm-function, .cm-def,
+    .tok-function, .tok-variableName.tok-definition, .hljs-function .hljs-title,
+    .hljs-title.function_, .token.function) {
+  color: var(--og-function) !important;
+}
+:root[data-theme="obsidian-gold"] :is(.cm-editor, pre, .code-block) :is(.cm-string, .cm-string2,
+    .tok-string, .hljs-string, .token.string, .token.char) {
+  color: var(--og-string) !important;
+}
+:root[data-theme="obsidian-gold"] :is(.cm-editor, pre, .code-block) :is(.cm-number, .cm-atom,
+    .tok-number, .tok-bool, .tok-atom, .hljs-number, .hljs-literal,
+    .token.number, .token.boolean, .token.constant) {
+  color: var(--og-number) !important;
+}
+:root[data-theme="obsidian-gold"] :is(.cm-editor, pre, .code-block) :is(.cm-type, .cm-builtin,
+    .tok-typeName, .tok-className, .hljs-type, .hljs-built_in,
+    .token.class-name, .token.builtin) {
+  color: var(--og-type) !important;
+}
+:root[data-theme="obsidian-gold"] :is(.cm-editor, pre, .code-block) :is(.cm-operator, .tok-operator,
+    .hljs-operator, .token.operator, .token.punctuation) {
+  color: var(--og-operator) !important;
+}
+:root[data-theme="obsidian-gold"] :is(.cm-editor, pre, .code-block) :is(.cm-comment, .tok-comment,
+    .hljs-comment, .token.comment) {
+  color: var(--og-comment) !important;
+  font-style: italic;
+}
+
+/*
+ * App chrome is deliberately limited to editor-related elements.
+ * For a complete topbar/sidebar match, configure the app's built-in
+ * color fields if its own chrome uses different or generated classes.
+ */
+:root[data-theme="obsidian-gold"] :is(.editor-toolbar, .editor-sidebar, .markdown-toolbar, .editor-topbar) {
+  background-color: var(--og-chrome) !important;
+  color: var(--og-heading) !important;
+  border-color: var(--og-border) !important;
+}
+
+/* 黑金目录组件补丁 */
+:root[data-theme="obsidian-gold"] .cm-editor [class*="toc" i],
+:root[data-theme="obsidian-gold"] .cm-editor [class*="table-of-contents" i],
+:root[data-theme="obsidian-gold"] .cm-editor .cm-widgetBlock:has([class*="toc" i]),
+:root[data-theme="obsidian-gold"] .markdown-preview [class*="toc" i],
+:root[data-theme="obsidian-gold"] .markdown-body [class*="toc" i] {
+  background-color: #1C1B18 !important;
+  color: #D4B678 !important;
+  border-color: #393329 !important;
+}
+
+:root[data-theme="obsidian-gold"] .cm-editor [class*="toc" i] a {
+  color: #D4B678 !important;
+}
+
+/* 黑金文首信息组件 */
+:root[data-theme="obsidian-gold"] .cm-editor [class*="frontmatter" i],
+:root[data-theme="obsidian-gold"] .cm-editor [class*="front-matter" i],
+:root[data-theme="obsidian-gold"] .cm-editor [class*="metadata" i],
+:root[data-theme="obsidian-gold"] .cm-editor .cm-widgetBlock:has([class*="frontmatter" i]) {
+  background-color: #1C1B18 !important;
+  color: #D4B678 !important;
+  border-color: #393329 !important;
+}
+
+:root[data-theme="obsidian-gold"] .cm-editor [class*="frontmatter" i] *,
+:root[data-theme="obsidian-gold"] .cm-editor [class*="front-matter" i] * {
+  color: #C4B8A0 !important;
+  background-color: transparent !important;
+}
+
+/* 黑金菜单与边框 */
+
+
+:root[data-theme="obsidian-gold"] :is([class*="menu-panel"],
+    [class*="menu-group"],
+    [class*="menu-section"],
+    [class*="sidebar"],
+    [role="menu"]) {
+  border-color: #655437 !important;
+}
+
+:root[data-theme="obsidian-gold"] :is([class*="menu-item"],
+    [role="menuitem"]):hover,
+:root[data-theme="obsidian-gold"] [class*="menu-item"].active,
+:root[data-theme="obsidian-gold"] [aria-selected="true"] {
+  background-color: #30271D !important;
+  color: #E5C88B !important;
+}
+
+/* 黑金脚注组件 */
+:root[data-theme="obsidian-gold"] .cm-editor [class*="footnote" i],
+:root[data-theme="obsidian-gold"] .markdown-preview [class*="footnote" i],
+:root[data-theme="obsidian-gold"] .markdown-body [class*="footnote" i] {
+  background-color: #1C1B18 !important;
+  color: #C4B8A0 !important;
+  border-color: #655437 !important;
+}
+
+/* 脚注内部文字 */
+:root[data-theme="obsidian-gold"] .cm-editor [class*="footnote" i] span {
+  color: #C4B8A0 !important;
+}
+
+/* 脚注链接与返回按钮 */
+:root[data-theme="obsidian-gold"] .cm-editor [class*="footnote" i] a,
+:root[data-theme="obsidian-gold"] .cm-editor [class*="footnote" i] button {
+  color: #D4B678 !important;
+  background-color: #29241B !important;
+}
