@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repo": "LeftAndBlue/plume-themes",
   "galleryUrl": "https://leftandblue.github.io/plume-themes/",
-  "generatedAt": "2026-12-20T14:26:15.213Z",
+  "generatedAt": "2026-12-22T02:00:07.612Z",
   "themes": [
     {
       "id": "academic-serif",
@@ -53,7 +53,7 @@
         "serif": true,
         "h1Align": "center"
       },
-      "downloads": 0
+      "downloads": 2
     },
     {
       "id": "blubook",
@@ -566,7 +566,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 3
     },
     {
       "id": "cyber-ink",
@@ -871,6 +871,58 @@
         "synFunc": "#3876eb",
         "synString": "#02be74",
         "synComment": "#667c89",
+        "serif": false,
+        "h1Align": "left"
+      },
+      "downloads": 0
+    },
+    {
+      "id": "obsidian-gold",
+      "name": "曜金",
+      "nameEn": "Obsidian Gold",
+      "author": "Elysia",
+      "version": "1.0.0",
+      "base": "night",
+      "dark": true,
+      "tags": [
+        "dark",
+        "gold",
+        "elegant",
+        "classic"
+      ],
+      "description": "以曜石黑、香槟金与象牙白为主色调的深色书写主题，适合长时间阅读、学习与写作。",
+      "descriptionEn": "A refined dark writing theme with obsidian black, champagne gold, and ivory, designed for long-form reading and writing.",
+      "license": "MIT",
+      "cssPath": "themes/obsidian-gold.css",
+      "bytes": 15119,
+      "sha256": "d7ce3331dc15b6d2fd62fb72baaea0c665162431542bd9a9dbac2de4e48ca09a",
+      "swatch": [
+        "#111110",
+        "#E5C88B",
+        "#E8E1D2"
+      ],
+      "preview": {
+        "bg": "#111110",
+        "bgSoft": "#1C1B18",
+        "chromeBg": "#171613",
+        "chromeText": "#D4B678",
+        "text": "#E8E1D2",
+        "textMuted": "#A49A86",
+        "heading": "#D4B678",
+        "accent": "#E5C88B",
+        "border": "#655437",
+        "codeBg": "#29241B",
+        "codeText": "#E5C88B",
+        "fenceBg": "#1C1B18",
+        "fenceBorder": "#393329",
+        "fenceText": "#E8E1D2",
+        "quoteBar": "#B89A5E",
+        "quoteBg": "#201D17",
+        "markBg": "#514121",
+        "synKeyword": "#D4B678",
+        "synFunc": "#EBD19A",
+        "synString": "#A3B59A",
+        "synComment": "#8D8678",
         "serif": false,
         "h1Align": "left"
       },
