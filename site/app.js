@@ -3,24 +3,7 @@ const JSDELIVR_STATS_URL =
   'https://data.jsdelivr.com/v1/stats/packages/gh/LeftAndBlue/plume-themes@main/files?period=year';
 const LOCAL_DOWNLOADS_KEY = 'plumeThemes.localDownloads.v1';
 
-const SAMPLE_HTML = `
-  <h1 class="cm-heading-1">春夜随笔与写作排版</h1>
-  <p>Plume 是一款<strong>所见即所得</strong>的 Markdown 编辑器。正文支持 <a href="#preview">链接</a>、<mark>文本高亮</mark> 与 <code>inlineCode()</code> 行内代码，让排版细节自然呈现。</p>
-  <blockquote class="cm-quote-line">好的主题不会喧宾夺主，它只是让文字安静、有层次地落在纸面上。</blockquote>
-  <h2 class="cm-heading-2">代码与表格</h2>
-  <pre><code><span class="syn-cm">// 主题配色示例</span>
-<span class="syn-kw">export function</span> <span class="syn-fn">applyTheme</span>(id<span class="syn-op">:</span> <span class="syn-type">string</span>) {
-  <span class="syn-kw">const</span> lineHeight <span class="syn-op">=</span> <span class="syn-num">1.75</span>;
-  <span class="syn-kw">return</span> <span class="syn-str">\`Plume:\${id}@\${lineHeight}\`</span>;
-}</code></pre>
-  <table>
-    <thead><tr><th>元素</th><th>表现</th><th>导出</th></tr></thead>
-    <tbody>
-      <tr><td>标题与正文</td><td>层级分明、对比柔和</td><td>PDF / HTML / 公众号</td></tr>
-      <tr><td>代码块</td><td>语法着色清晰护眼</td><td>与编辑器保持一致</td></tr>
-    </tbody>
-  </table>
-`;
+const THUMB_LOGIC_WIDTH = 640;
 
 const state = {
   mode: 'all',
@@ -30,6 +13,8 @@ const state = {
   liveStats: new Map(),
   localDownloads: readLocalDownloads(),
   activeTheme: null,
+  showSidebar: true,
+  headingStyle: 'default',
   cssCache: new Map(),
 };
 
@@ -99,24 +84,210 @@ function getFilteredThemes() {
   return list;
 }
 
-function buildSpecimenHtml(th) {
-  const p = th.preview || {};
-  const font = p.serif ? 'var(--font-serif)' : 'var(--font-sans)';
-  const align = p.h1Align === 'center' ? 'center' : 'left';
-  const isRuled = th.id === 'academic-serif' || th.id === 'blubook';
-  const isBar = th.id === 'wechat-emerald' || th.id === 'cyber-ink' || th.id === 'phycat-mint';
+function resolveThemeBase(th) {
+  return th.base === 'night' || th.base === 'white'
+    ? th.base
+    : th.dark
+      ? 'night'
+      : 'white';
+}
+
+function buildThumbAppHtml(th) {
+  const base = resolveThemeBase(th);
+  const mode = th.dark ? 'dark' : 'light';
   const shortTitle = th.nameEn || th.name;
+  const fileLabel = `${th.id}.md`;
 
   return `
-    <div class="thumb-page" style="background:${escapeHtml(p.bg)};color:${escapeHtml(p.text)};font-family:${font}">
-      <div class="thumb-h1${isRuled ? ' is-ruled' : ''}" style="color:${escapeHtml(p.heading)};text-align:${align};border-color:${escapeHtml(p.accent)}">${escapeHtml(shortTitle)}</div>
-      <p class="thumb-p">好的主题不会喧宾夺主，让 <span style="color:${escapeHtml(p.accent)}">链接</span>、<mark style="background:${escapeHtml(p.markBg || 'rgba(255,226,120,0.35)')}">高亮</mark> 与 <code style="background:${escapeHtml(p.codeBg)};color:${escapeHtml(p.codeText)}">code()</code> 自然呼吸。</p>
-      <div class="thumb-h2${isBar ? ' is-bar' : ''}" style="color:${escapeHtml(p.heading)};border-left-color:${escapeHtml(p.accent)}">排版与代码</div>
-      <div class="thumb-quote" style="border-left-color:${escapeHtml(p.quoteBar)};background:${escapeHtml(p.quoteBg)};color:${escapeHtml(p.textMuted)}">安静、清晰、克制的 Markdown 写作体验。</div>
-      <div class="thumb-code" style="background:${escapeHtml(p.fenceBg || p.codeBg)};border-color:${escapeHtml(p.fenceBorder || p.border)};color:${escapeHtml(p.fenceText || p.text)}"><span style="color:${escapeHtml(p.synKeyword)}">const</span> <span style="color:${escapeHtml(p.synFunc)}">theme</span> = <span style="color:${escapeHtml(p.synString)}">"${escapeHtml(th.id)}"</span>;
-<span style="color:${escapeHtml(p.synComment)}">// Plume single-file theme</span></div>
+    <div class="plume-scope plume-thumb-stage" data-theme="${escapeHtml(th.id)}" data-base="${base}" data-mode="${mode}" data-heading-style="default">
+      <div class="plume-app">
+        <div class="plume-topbar">
+          <div class="plume-topbar-left">
+            <span class="plume-topbar-menu" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="plume-topbar-title">${escapeHtml(fileLabel)}</span>
+          </div>
+          <div class="plume-topbar-win" aria-hidden="true">
+            <span class="plume-win-dot plume-win-min"></span>
+            <span class="plume-win-dot plume-win-max"></span>
+            <span class="plume-win-dot plume-win-close"></span>
+          </div>
+        </div>
+        <div class="plume-body">
+          <aside class="plume-sidebar" aria-hidden="true">
+            <div class="plume-sidebar-head">大纲</div>
+            <div class="plume-outline">
+              <div class="plume-outline-item is-active">${escapeHtml(shortTitle)}</div>
+              <div class="plume-outline-item is-h2">排版与代码</div>
+              <div class="plume-outline-item is-h2">表格与导出</div>
+            </div>
+          </aside>
+          <div class="plume-editor-pane">
+            <div class="cm-editor">
+              <div class="cm-scroller">
+                <div class="cm-gutters cm-gutters-before" aria-hidden="true">
+                  <span class="cm-gutter-mark" style="top: 32px">▾</span>
+                  <span class="cm-gutter-mark" style="top: 152px">▾</span>
+                </div>
+                <div class="cm-content">
+                  <div class="cm-line cm-heading cm-h1">${escapeHtml(shortTitle)}</div>
+                  <div class="cm-line cm-p">好的主题不会喧宾夺主，让 <span class="cm-link">链接</span>、<span class="cm-mark">高亮</span> 与 <span class="cm-inline-code">code()</span> 自然呼吸。</div>
+                  <div class="cm-line cm-heading cm-h2">排版与代码</div>
+                  <div class="cm-line cm-quote cm-quote-first cm-quote-last">安静、清晰、克制的 Markdown 写作体验。</div>
+                  <div class="plume-code-block">
+                    <div class="plume-code-bar">
+                      <span class="plume-mac-dots"><i></i><i></i><i></i></span>
+                      <span>TypeScript</span>
+                    </div>
+                    <div class="plume-code-body">
+                      <div class="cm-code-line"><span class="cm-code-ln">1</span><span><span class="syn-cm tok-comment">// Plume single-file theme</span></span></div>
+                      <div class="cm-code-line"><span class="cm-code-ln">2</span><span><span class="syn-kw tok-keyword">export const</span> <span class="syn-fn tok-function">theme</span> <span class="syn-op tok-operator">=</span> <span class="syn-str tok-string">"${escapeHtml(th.id)}"</span>;</span></div>
+                      <div class="cm-code-line"><span class="cm-code-ln">3</span><span><span class="syn-kw tok-keyword">const</span> <span class="syn-name">lineHeight</span> <span class="syn-op tok-operator">=</span> <span class="syn-num tok-number">1.75</span>;</span></div>
+                      <div class="cm-code-line"><span class="cm-code-ln">4</span><span><span class="syn-kw tok-keyword">return</span> <span class="syn-fn tok-function">applyTheme</span>(<span class="syn-name">theme</span>, <span class="syn-name">lineHeight</span>);</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="plume-statusbar" aria-hidden="true">
+          <div class="plume-status-left">
+            <span class="plume-status-icon"></span>
+            <span>所见即所得</span>
+          </div>
+          <div class="plume-status-right">
+            <span>UTF-8</span>
+            <span>${th.dark ? 'Dark' : 'Light'}</span>
+          </div>
+        </div>
+      </div>
     </div>
   `;
+}
+
+function buildModalAppHtml(th) {
+  const fileLabel = `${th.id}.md`;
+  const tagsText = (th.tags || []).slice(0, 3).join(', ') || (th.dark ? 'dark' : 'light');
+
+  return `
+    <div class="plume-app${state.showSidebar ? '' : ' is-sidebar-hidden'}" id="pv-app">
+      <div class="plume-topbar">
+        <div class="plume-topbar-left">
+          <span class="plume-topbar-menu" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="plume-topbar-title">${escapeHtml(fileLabel)}</span>
+        </div>
+        <div class="plume-topbar-win" aria-hidden="true">
+          <span class="plume-win-dot plume-win-min"></span>
+          <span class="plume-win-dot plume-win-max"></span>
+          <span class="plume-win-dot plume-win-close"></span>
+        </div>
+      </div>
+      <div class="plume-body">
+        <aside class="plume-sidebar" aria-label="文档大纲">
+          <div class="plume-sidebar-head">大纲</div>
+          <div class="plume-outline">
+            <button type="button" class="plume-outline-item is-active" data-jump="pv-sec-h1">春夜随笔与写作排版</button>
+            <button type="button" class="plume-outline-item is-h2" data-jump="pv-sec-list">列表与提示框</button>
+            <button type="button" class="plume-outline-item is-h2" data-jump="pv-sec-code">代码与表格</button>
+            <button type="button" class="plume-outline-item is-h3" data-jump="pv-sec-table">元素对照表</button>
+          </div>
+        </aside>
+        <div class="plume-editor-pane" id="pv-editor-pane">
+          <div class="cm-editor">
+            <div class="cm-scroller">
+              <div class="cm-gutters cm-gutters-before" aria-hidden="true">
+                <span class="cm-gutter-mark" style="top: 122px">▾</span>
+                <span class="cm-gutter-mark" style="top: 392px">▾</span>
+                <span class="cm-gutter-mark" style="top: 676px">▾</span>
+              </div>
+              <div class="cm-content">
+                <div class="cm-frontmatter">
+                  <div class="cm-frontmatter-title">Frontmatter</div>
+                  <div class="cm-frontmatter-row"><span>theme</span><span>${escapeHtml(th.name)} (${escapeHtml(th.id)})</span></div>
+                  <div class="cm-frontmatter-row"><span>author</span><span>${escapeHtml(th.author)} · v${escapeHtml(th.version)}</span></div>
+                  <div class="cm-frontmatter-row"><span>tags</span><span>${escapeHtml(tagsText)}</span></div>
+                </div>
+
+                <div class="cm-line cm-heading cm-h1" id="pv-sec-h1">春夜随笔与写作排版</div>
+
+                <div class="cm-line cm-p">
+                  Plume 是一款<span class="cm-strong">所见即所得</span>的 Markdown 编辑器，支持 <span class="cm-em">斜体强调</span>、<span class="cm-link">内联链接</span>、<span class="cm-mark">文本高亮</span>、<span class="cm-inline-code">inlineCode()</span> 与 <span class="cm-kbd">Ctrl+K</span> 快捷键，并保持 <span class="cm-selection-demo">选区高亮</span> 柔和不刺眼。<span class="cm-fn-ref">[1]</span>
+                </div>
+
+                <div class="cm-line cm-quote cm-quote-first cm-quote-last">好的主题不会喧宾夺主，它只是让文字安静、有层次地落在纸面上。</div>
+
+                <div class="cm-line cm-heading cm-h2" id="pv-sec-list">列表与提示框</div>
+
+                <div class="cm-line cm-quote cm-callout cm-callout-tip cm-quote-first cm-quote-last"><span class="cm-callout-label">TIP</span>所有样式直接由当前主题真实 CSS 驱动，可点击右上角切换标题预设与大纲侧栏。</div>
+                <div class="cm-line cm-quote cm-callout cm-callout-note cm-quote-first cm-quote-last"><span class="cm-callout-label">NOTE</span>深浅色外壳变量独立隔离，完整还原客户端菜单栏、侧栏与状态栏配色。</div>
+
+                <div class="cm-line cm-li"><span class="cm-bullet">•</span>正文层级、段间距与行高保持舒适节奏</div>
+                <div class="cm-line cm-li"><span class="cm-task-box is-checked">✓</span><span class="cm-task-done">适配 Plume 基础变量与语法高亮令牌</span></div>
+                <div class="cm-line cm-li"><span class="cm-task-box"></span>导出 PDF / HTML / 公众号保持视觉一致</div>
+
+                <div class="cm-line cm-heading cm-h2" id="pv-sec-code">代码与表格</div>
+
+                <div class="plume-code-block">
+                  <div class="plume-code-bar">
+                    <span class="plume-mac-dots"><i></i><i></i><i></i></span>
+                    <span>TypeScript</span>
+                  </div>
+                  <div class="plume-code-body">
+                    <div class="cm-code-line"><span class="cm-code-ln">1</span><span><span class="syn-cm tok-comment">// 实时主题配色与高亮示例</span></span></div>
+                    <div class="cm-code-line"><span class="cm-code-ln">2</span><span><span class="syn-kw tok-keyword">export function</span> <span class="syn-fn tok-function">applyTheme</span>(<span class="syn-name">id</span><span class="syn-op tok-operator">:</span> <span class="syn-type tok-typeName">string</span>) {</span></div>
+                    <div class="cm-code-line"><span class="cm-code-ln">3</span><span>  <span class="syn-kw tok-keyword">const</span> <span class="syn-name">lineHeight</span> <span class="syn-op tok-operator">=</span> <span class="syn-num tok-number">1.75</span>;</span></div>
+                    <div class="cm-code-line"><span class="cm-code-ln">4</span><span>  <span class="syn-kw tok-keyword">return</span> <span class="syn-str tok-string">\`Plume:\${id}@\${lineHeight}\`</span>;</span></div>
+                    <div class="cm-code-line"><span class="cm-code-ln">5</span><span>}</span></div>
+                  </div>
+                </div>
+
+                <div class="cm-line cm-heading cm-h3" id="pv-sec-table">元素对照表</div>
+
+                <div class="cm-table-wrap">
+                  <div class="cm-table-scroll">
+                    <table>
+                      <thead><tr><th>元素</th><th>表现</th><th>导出支持</th></tr></thead>
+                      <tbody>
+                        <tr><td>标题与正文</td><td>层级分明、对比柔和</td><td>PDF / HTML / 公众号</td></tr>
+                        <tr><td>代码块</td><td>语法着色清晰护眼</td><td>与编辑器保持一致</td></tr>
+                        <tr><td>引用与提示框</td><td>语义色区分克制清晰</td><td>所见即所得</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <hr class="cm-hr" />
+
+                <div class="cm-footnote"><sup>1</sup> 预览数据源自仓库中的真实 <code>${escapeHtml(th.cssPath)}</code> 与 Plume 基础样式变量。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="plume-statusbar">
+        <div class="plume-status-left">
+          <span class="plume-status-icon" aria-hidden="true"></span>
+          <span>所见即所得</span>
+          <span>v${escapeHtml(th.version)}</span>
+        </div>
+        <div class="plume-status-right">
+          <span>368 字</span>
+          <span>UTF-8 · LF</span>
+          <span>${th.dark ? 'Dark' : 'Light'}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function syncThumbScale() {
+  const grid = $('theme-grid');
+  const firstThumb = grid.querySelector('.theme-thumb');
+  if (!firstThumb) return;
+  const w = firstThumb.getBoundingClientRect().width;
+  if (w > 0) {
+    grid.style.setProperty('--thumb-scale', (w / THUMB_LOGIC_WIDTH).toFixed(4));
+  }
 }
 
 function renderGrid() {
@@ -132,7 +303,7 @@ function renderGrid() {
     item.className = 'theme-item';
     item.href = `#${encodeURIComponent(th.id)}`;
     item.innerHTML = `
-      <div class="theme-thumb">${buildSpecimenHtml(th)}</div>
+      <div class="theme-thumb">${buildThumbAppHtml(th)}</div>
       <div class="theme-caption">
         <p class="theme-name">${escapeHtml(th.nameEn || th.name)}</p>
         <span class="theme-downloads" title="下载量 ${count}">↓ ${escapeHtml(formatCount(count))}</span>
@@ -144,6 +315,7 @@ function renderGrid() {
     });
     grid.appendChild(item);
   }
+  syncThumbScale();
 }
 
 function updateModalMeta() {
@@ -189,32 +361,68 @@ async function triggerTrackedDownload(th) {
   renderGrid();
 }
 
-async function openPreview(th) {
+function syncPreviewControls() {
+  const sidebarBtn = $('pv-toggle-sidebar');
+  if (sidebarBtn) {
+    sidebarBtn.classList.toggle('is-active', state.showSidebar);
+    sidebarBtn.setAttribute('aria-pressed', String(state.showSidebar));
+  }
+  const app = $('pv-app');
+  if (app) {
+    app.classList.toggle('is-sidebar-hidden', !state.showSidebar);
+  }
+  document.querySelectorAll('#pv-heading-style .ctrl-seg-btn').forEach((btn) => {
+    const on = btn.dataset.style === state.headingStyle;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
+  $('pv-stage').setAttribute('data-heading-style', state.headingStyle);
+}
+
+function bindModalOutline() {
+  const stage = $('pv-stage');
+  const buttons = stage.querySelectorAll('.plume-outline-item[data-jump]');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((el) => el.classList.toggle('is-active', el === btn));
+      const target = document.getElementById(btn.dataset.jump);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+function openPreview(th, { updateHash = true } = {}) {
   state.activeTheme = th;
   $('pv-title').textContent = th.name;
   updateModalMeta();
   $('pv-download').href = `./${th.cssPath}`;
   $('pv-download').download = `${th.id}.css`;
-  $('pv-stage').setAttribute('data-theme', th.id);
-  $('pv-article').innerHTML = SAMPLE_HTML;
+
+  const stage = $('pv-stage');
+  stage.setAttribute('data-theme', th.id);
+  stage.setAttribute('data-base', resolveThemeBase(th));
+  stage.setAttribute('data-mode', th.dark ? 'dark' : 'light');
+  stage.setAttribute('data-heading-style', state.headingStyle);
+  stage.innerHTML = buildModalAppHtml(th);
+  $('live-theme-style').textContent = '';
+
+  bindModalOutline();
+  syncPreviewControls();
   $('preview-modal').hidden = false;
 
-  try {
-    const css = await fetchThemeCss(th);
-    const scoped = css.replace(
-      new RegExp(`:root\\[data-theme=["']${th.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']\\]`, 'g'),
-      `#pv-stage[data-theme="${th.id}"]`,
-    );
-    $('live-theme-style').textContent = scoped;
-  } catch {
-    showToast('加载主题样式失败');
+  if (updateHash && window.location.hash !== `#${th.id}`) {
+    history.replaceState(null, '', `#${encodeURIComponent(th.id)}`);
   }
 }
 
 function closePreview() {
   $('preview-modal').hidden = true;
   $('live-theme-style').textContent = '';
+  $('pv-stage').replaceChildren();
   state.activeTheme = null;
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
 }
 
 async function loadLiveStats() {
@@ -279,6 +487,16 @@ async function init() {
   $('preview-modal').addEventListener('click', (e) => {
     if (e.target === $('preview-modal')) closePreview();
   });
+  $('pv-toggle-sidebar').addEventListener('click', () => {
+    state.showSidebar = !state.showSidebar;
+    syncPreviewControls();
+  });
+  $('pv-heading-style').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ctrl-seg-btn');
+    if (!btn) return;
+    state.headingStyle = btn.dataset.style || 'default';
+    syncPreviewControls();
+  });
   $('pv-copy-css').addEventListener('click', async () => {
     if (!state.activeTheme) return;
     try {
@@ -289,6 +507,13 @@ async function init() {
       showToast('复制失败，请直接下载 .css');
     }
   });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => syncThumbScale());
+    ro.observe($('theme-grid'));
+  } else {
+    window.addEventListener('resize', syncThumbScale);
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('preview-modal').hidden) closePreview();
@@ -301,6 +526,12 @@ async function init() {
     state.themes = Array.isArray(data.themes) ? data.themes : [];
     renderGrid();
     loadLiveStats();
+
+    const hashId = decodeURIComponent((window.location.hash || '').replace(/^#/, '').trim());
+    if (hashId) {
+      const match = state.themes.find((t) => t.id === hashId);
+      if (match) openPreview(match, { updateHash: false });
+    }
   } catch {
     $('empty-state').textContent = '加载主题列表失败';
     $('empty-state').hidden = false;

@@ -205,8 +205,10 @@ a {
   position: relative;
   aspect-ratio: 4 / 3;
   width: 100%;
-  border-radius: 2px;
+  border-radius: 4px;
   overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #e9e9e9;
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -217,91 +219,17 @@ a {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.13), 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
-/* 缩略图内部模拟真实文档排版页面 */
-.thumb-page {
-  width: 100%;
-  height: 100%;
-  padding: 16px 18px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  overflow: hidden;
+/* 缩略图微缩真实 Plume 窗口（逻辑尺寸 640×480，等比缩放到卡片宽度） */
+.plume-thumb-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 480px;
+  transform-origin: top left;
+  transform: scale(var(--thumb-scale, 0.41));
+  pointer-events: none;
   user-select: none;
-}
-
-.thumb-h1 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.thumb-h1.is-ruled {
-  padding-bottom: 4px;
-  border-bottom: 1.5px solid currentColor;
-}
-
-.thumb-p {
-  margin: 0;
-  font-size: 8.5px;
-  line-height: 1.55;
-  opacity: 0.92;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.thumb-p code {
-  padding: 0 3px;
-  border-radius: 2px;
-  font-family: var(--font-mono);
-  font-size: 7.8px;
-}
-
-.thumb-p mark {
-  padding: 0 2px;
-  border-radius: 2px;
-  color: inherit;
-}
-
-.thumb-h2 {
-  margin: 2px 0 0;
-  font-size: 9.5px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.thumb-h2.is-bar {
-  padding-left: 6px;
-  border-left: 2.5px solid transparent;
-}
-
-.thumb-quote {
-  padding: 4px 7px;
-  border-left: 2.5px solid transparent;
-  font-size: 8px;
-  line-height: 1.45;
-  border-radius: 0 2px 2px 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.thumb-code {
-  margin-top: auto;
-  padding: 6px 8px;
-  border-radius: 3px;
-  border: 1px solid transparent;
-  font-family: var(--font-mono);
-  font-size: 7.6px;
-  line-height: 1.5;
-  white-space: pre;
-  overflow: hidden;
 }
 
 .theme-caption {
@@ -387,13 +315,14 @@ a {
 }
 
 .modal-card {
-  width: min(860px, 100%);
-  max-height: calc(100vh - 48px);
+  width: min(1040px, 100%);
+  height: min(760px, calc(100vh - 40px));
+  max-height: calc(100vh - 40px);
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  border-radius: 6px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+  border-radius: 8px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
   overflow: hidden;
 }
 
@@ -401,15 +330,18 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 16px;
-  padding: 14px 20px;
+  padding: 12px 18px;
   border-bottom: 1px solid #ececec;
+  background: #ffffff;
 }
 
 .modal-title-wrap {
   display: flex;
   align-items: baseline;
   gap: 10px;
+  flex: 1;
   min-width: 0;
 }
 
@@ -427,6 +359,87 @@ a {
   font-size: 12px;
   color: #999999;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.modal-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 18px;
+  border-bottom: 1px solid #ececec;
+  background: #fafafa;
+}
+
+.modal-subbar-label {
+  font-size: 12px;
+  color: #888888;
+  white-space: nowrap;
+}
+
+.modal-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ctrl-chip {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #e2e2e2;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #666666;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.ctrl-chip:hover {
+  color: #222222;
+  border-color: #cfcfcf;
+}
+
+.ctrl-chip.is-active {
+  background: #222222;
+  border-color: #222222;
+  color: #ffffff;
+}
+
+.ctrl-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  gap: 1px;
+}
+
+.ctrl-seg-btn {
+  height: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #666666;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.ctrl-seg-btn:hover {
+  color: #222222;
+}
+
+.ctrl-seg-btn.is-active {
+  background: #ffffff;
+  color: #111111;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .modal-actions {
@@ -486,130 +499,1031 @@ a {
 
 .modal-body {
   padding: 0;
-  overflow: auto;
+  overflow: hidden;
   flex: 1;
+  min-height: 0;
+  display: flex;
 }
 
-/* 纯文档实时预览画布（由真实 themes/<id>.css 驱动） */
-.doc-stage {
-  background: var(--bg, #ffffff);
-  color: var(--text, #2c3440);
-  font-family: var(--font-body, var(--font-sans));
-  min-height: 440px;
-}
+/* ================================================================
+   高保真 Plume 编辑器与窗口渲染作用域（.plume-scope）
+   对齐 Plume 客户端 chrome.css / sidebar.css / statusbar.css /
+   markdown.css / overlays.css 的 DOM 类名、变量与尺寸比例。
+   ================================================================ */
 
-.doc-paper {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 40px 44px 48px;
-  font-size: 15px;
-  line-height: 1.78;
-}
-
-.doc-paper h1 {
-  margin: 0 0 16px;
-  color: var(--heading, var(--text));
-  text-align: var(--h1-align, left);
-  font-family: var(--font-heading, var(--font-body));
-  font-size: 28px;
-  line-height: 1.3;
-}
-
-.doc-paper h2 {
-  margin: 26px 0 10px;
-  color: var(--heading, var(--text));
-  font-family: var(--font-heading, var(--font-body));
-  font-size: 20px;
-}
-
-.doc-paper p {
-  margin: 0 0 13px;
-}
-
-.doc-paper a {
-  color: var(--accent);
-  border-bottom: 1px solid var(--accent-underline, var(--accent));
-}
-
-.doc-paper strong {
-  color: var(--strong, var(--text));
-}
-
-.doc-paper mark {
-  background: var(--mark-bg, #fff3a8);
+.plume-scope {
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "MiSans", "HarmonyOS Sans SC", "Alibaba PuHuiTi 3.0", "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-serif: "Charter", Georgia, Cambria, "Times New Roman", "LXGW WenKai Screen", "LXGW WenKai", "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "SF Mono", Consolas, Menlo, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", monospace;
+  --gutter-x: 40px;
+  --block-gap: 16px;
+  --line-height: 1.75;
+  --code-font-size: 0.875em;
+  --code-line-height: 1.6;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --quote-bar-width: 3.5px;
+  --h-rule: var(--border);
+  font-family: var(--font-ui);
   color: var(--text);
-  padding: 0 3px;
-  border-radius: 3px;
+  background: var(--bg);
 }
 
-.doc-paper code {
+.plume-scope[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+.plume-scope[data-mode="light"] {
+  color-scheme: light;
+}
+
+.plume-modal-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 外壳滚动条跟随主题 */
+.plume-scope *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.plume-scope *::-webkit-scrollbar-track {
+  background: transparent;
+}
+.plume-scope *::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 6px;
+}
+.plume-scope *::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* 外壳容器重绑定 --chrome-text*，支持 Blubook 等「深色侧栏 + 浅色正文」 */
+.plume-scope .plume-topbar,
+.plume-scope .plume-sidebar,
+.plume-scope .plume-statusbar {
+  --text: var(--chrome-text, var(--_paper-text));
+  --text-muted: var(--chrome-text-muted, var(--_paper-text-muted));
+  --text-faint: var(--chrome-text-faint, var(--_paper-text-faint));
+}
+
+.plume-app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* 顶栏 */
+.plume-topbar {
+  flex: 0 0 auto;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px 0 12px;
+  background: var(--chrome-bg);
+  border-bottom: 1px solid var(--chrome-border);
+  color: var(--text-muted);
+  font-size: 12px;
+  user-select: none;
+}
+
+.plume-topbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.plume-topbar-menu {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  width: 14px;
+  height: 14px;
+  opacity: 0.72;
+}
+
+.plume-topbar-menu i {
+  display: block;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--text-muted);
+}
+
+.plume-topbar-title {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plume-topbar-win {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-faint);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.plume-win-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  position: relative;
+}
+
+.plume-win-min::before {
+  content: "";
+  width: 9px;
+  height: 1px;
+  background: currentColor;
+}
+
+.plume-win-max::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+}
+
+.plume-win-close::before,
+.plume-win-close::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+}
+.plume-win-close::before { transform: rotate(45deg); }
+.plume-win-close::after { transform: rotate(-45deg); }
+
+/* 主体：左侧大纲侧栏 + 右侧编辑区 */
+.plume-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.plume-sidebar {
+  flex: 0 0 200px;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  background: var(--chrome-bg);
+  border-right: 1px solid var(--chrome-border);
+  overflow: hidden;
+  user-select: none;
+}
+
+.plume-app.is-sidebar-hidden .plume-sidebar {
+  display: none;
+}
+
+.plume-sidebar-head {
+  padding: 10px 14px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.plume-outline {
+  padding: 2px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.plume-outline-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.plume-outline-item:hover {
+  background: var(--chrome-hover);
+  color: var(--text);
+}
+
+.plume-outline-item.is-h2 {
+  padding-left: 18px;
+}
+
+.plume-outline-item.is-h3 {
+  padding-left: 28px;
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.plume-outline-item.is-active {
+  background: var(--chrome-active);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.plume-editor-pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* 底部状态栏 */
+.plume-statusbar {
+  flex: 0 0 auto;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--chrome-bg);
+  border-top: 1px solid var(--chrome-border);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.plume-status-left,
+.plume-status-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plume-status-icon {
+  display: inline-block;
+  width: 11px;
+  height: 9px;
+  border: 1px solid var(--text-faint);
+  border-radius: 1.5px;
+  position: relative;
+  opacity: 0.78;
+}
+
+.plume-status-icon::before {
+  content: "";
+  position: absolute;
+  left: 2.5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--text-faint);
+}
+
+/* CodeMirror 编辑区结构复刻 */
+.plume-scope .cm-editor {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body, var(--font-sans));
+  min-height: 100%;
+}
+
+.plume-scope .cm-scroller {
+  display: flex;
+  align-items: stretch;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 默认复刻 Plume overlays.css:519-524（透明无竖线；主题如 obsidian-gold 可主动覆盖） */
+.plume-scope .cm-editor .cm-gutters,
+.plume-scope .cm-editor .cm-gutters.cm-gutters-before {
+  position: relative;
+  flex: 0 0 22px;
+  width: 22px;
+  background: transparent;
+  border: none;
+  color: var(--text-faint);
+  user-select: none;
+}
+
+.plume-scope .cm-gutter-mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--text-faint);
+  opacity: 0.45;
+}
+
+.plume-scope .cm-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 26px 0 42px;
+  font-family: var(--font-body, var(--font-sans));
+  font-size: 15px;
+  line-height: var(--line-height);
+  color: var(--text);
+}
+
+.plume-scope .cm-line {
+  position: relative;
+  padding: 0 var(--gutter-x);
+  margin: 0;
+}
+
+.plume-scope .cm-p {
+  padding-top: 0.25em;
+  padding-bottom: 0.55em;
+}
+
+/* 标题样式严格对齐 Plume markdown.css:14-112 */
+.plume-scope .cm-editor .cm-line.cm-heading {
+  position: relative;
+  font-family: var(--font-heading, var(--font-body));
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--heading);
+}
+
+.plume-scope .cm-editor .cm-line.cm-h1 {
+  font-size: 2.05em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-align: var(--h1-align, left);
+  padding-top: 0.35em;
+  padding-bottom: 0.32em;
+  margin-bottom: 0.45em;
+}
+
+.plume-scope .cm-editor .cm-line.cm-h1::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter-x);
+  right: var(--gutter-x);
+  bottom: 0;
+  height: 1px;
+  background: var(--h-rule, var(--border));
+  pointer-events: none;
+}
+
+.plume-scope .cm-editor .cm-line.cm-h2 {
+  font-size: 1.55em;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+  padding-top: 1.15em;
+  padding-bottom: 0.26em;
+}
+
+.plume-scope .cm-editor .cm-line.cm-h3 {
+  font-size: 1.25em;
+  line-height: 1.38;
+  padding-top: 0.9em;
+  padding-bottom: 0.2em;
+}
+
+/* 4 种声明式标题预设（对齐 Plume markdown.css:117-279） */
+.plume-scope[data-heading-style="underline"] .cm-editor .cm-line.cm-h1::after {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 22%, transparent) 72%,
+    transparent
+  );
+}
+.plume-scope[data-heading-style="underline"] .cm-editor .cm-line.cm-h2 {
+  padding-bottom: 0.36em;
+}
+.plume-scope[data-heading-style="underline"] .cm-editor .cm-line.cm-h2::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter-x);
+  bottom: 0.04em;
+  width: 44px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.plume-scope[data-heading-style="underline"] .cm-editor .cm-line.cm-h3 {
+  padding-bottom: 0.28em;
+}
+.plume-scope[data-heading-style="underline"] .cm-editor .cm-line.cm-h3::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter-x);
+  bottom: 0.04em;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+  pointer-events: none;
+}
+
+.plume-scope[data-heading-style="bar"] .cm-editor .cm-line.cm-h1 {
+  text-align: left;
+  padding-left: calc(var(--gutter-x) + 14px);
+}
+.plume-scope[data-heading-style="bar"] .cm-editor .cm-line.cm-h1::after {
+  left: var(--gutter-x);
+  right: auto;
+  top: 0.42em;
+  bottom: 0.36em;
+  width: 4px;
+  height: auto;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.plume-scope[data-heading-style="bar"] .cm-editor .cm-line.cm-h2 {
+  padding-left: calc(var(--gutter-x) + 12px);
+}
+.plume-scope[data-heading-style="bar"] .cm-editor .cm-line.cm-h2::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter-x);
+  top: 1.24em;
+  bottom: 0.3em;
+  width: 3.5px;
+  border-radius: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.plume-scope[data-heading-style="bar"] .cm-editor .cm-line.cm-h3 {
+  padding-left: calc(var(--gutter-x) + 10px);
+}
+.plume-scope[data-heading-style="bar"] .cm-editor .cm-line.cm-h3::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter-x);
+  top: 1.02em;
+  bottom: 0.24em;
+  width: 2.5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 68%, transparent);
+  pointer-events: none;
+}
+
+.plume-scope[data-heading-style="pill"] .cm-editor .cm-line.cm-h1 {
+  text-align: center;
+  padding-bottom: 0.46em;
+}
+.plume-scope[data-heading-style="pill"] .cm-editor .cm-line.cm-h1::after {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 3px;
+  bottom: 0.06em;
+  border-radius: 99px;
+  background: var(--accent);
+}
+.plume-scope[data-heading-style="pill"] .cm-editor .cm-line.cm-h2 {
+  z-index: 0;
+  padding-top: 1.25em;
+  padding-bottom: 0.32em;
+  padding-left: calc(var(--gutter-x) + 14px);
+  padding-right: calc(var(--gutter-x) + 14px);
+}
+.plume-scope[data-heading-style="pill"] .cm-editor .cm-line.cm-h2::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--gutter-x);
+  right: var(--gutter-x);
+  top: 1.02em;
+  bottom: 0.06em;
+  border-left: 3.5px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+.plume-scope[data-heading-style="pill"] .cm-editor .cm-line.cm-h3 {
+  color: var(--accent);
+}
+
+.plume-scope[data-heading-style="editorial"] .cm-editor .cm-line.cm-h1 {
+  text-align: center;
+  letter-spacing: 0.02em;
+  padding-bottom: 0.55em;
+}
+.plume-scope[data-heading-style="editorial"] .cm-editor .cm-line.cm-h1::after {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 2px;
+  bottom: 0.1em;
+  background: var(--accent);
+}
+.plume-scope[data-heading-style="editorial"] .cm-editor .cm-line.cm-h2 {
+  text-align: center;
+  letter-spacing: 0.015em;
+  padding-bottom: 0.42em;
+}
+.plume-scope[data-heading-style="editorial"] .cm-editor .cm-line.cm-h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0.08em;
+  width: 32px;
+  height: 1px;
+  background: var(--border-strong);
+  pointer-events: none;
+}
+.plume-scope[data-heading-style="editorial"] .cm-editor .cm-line.cm-h3 {
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* 行内排版元素 */
+.plume-scope .cm-strong {
+  font-weight: 600;
+  color: var(--strong);
+  letter-spacing: 0.012em;
+}
+
+.plume-scope .cm-em {
+  font-style: italic;
+  padding-right: 0.06em;
+}
+
+.plume-scope .cm-strike {
+  text-decoration: line-through;
+  color: var(--text-faint);
+}
+
+.plume-scope .cm-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-underline, var(--accent));
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+.plume-scope .cm-inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  letter-spacing: 0;
   background: var(--code-bg);
   color: var(--code-text);
-  border: 1px solid var(--code-border, var(--border));
-  padding: 1px 5px;
+  border: 1px solid color-mix(in srgb, var(--code-border, var(--border)) 50%, transparent);
+  border-radius: var(--radius-sm);
+  margin: 0 0.14em;
+  padding: 0.1em 0.36em;
+}
+
+.plume-scope .cm-mark {
+  background: var(--mark-bg, #fff3a8);
+  color: inherit;
+  border-radius: var(--radius-sm);
+  margin: 0 0.12em;
+  padding: 0.05em 0.16em;
+}
+
+.plume-scope .cm-kbd {
+  display: inline-block;
+  padding: 0.02em 0.36em;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
   border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.88em;
+  background: var(--code-bg);
+  color: var(--text);
+  font: 0.8em/1.35 var(--font-mono);
+  vertical-align: 0.04em;
 }
 
-.doc-paper blockquote {
-  margin: 16px 0;
+.plume-scope .cm-selection-demo {
+  background: var(--sel-bg);
+  border-radius: 2px;
+  padding: 0.05em 0.12em;
+}
+
+/* Frontmatter（带 cm-frontmatter 以兼容主题补丁） */
+.plume-scope .cm-frontmatter {
+  margin: 0 var(--gutter-x) 14px;
   padding: 10px 14px;
-  border-left: 4px solid var(--quote-bar);
-  background: var(--quote-bg);
-  color: var(--quote-text);
-  border-radius: 0 5px 5px 0;
+  background: var(--frontmatter-bg, var(--bg-soft));
+  border: 1px solid var(--frontmatter-border, var(--border));
+  border-radius: var(--radius-md);
+  color: var(--frontmatter-text, var(--text-muted));
+  font-size: 12.5px;
+  line-height: 1.55;
 }
 
-.doc-paper pre {
-  margin: 16px 0;
-  padding: 14px 16px;
+.plume-scope .cm-frontmatter-title {
+  color: var(--text-faint);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.plume-scope .cm-frontmatter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1px 0;
+}
+
+.plume-scope .cm-frontmatter-row span:first-child {
+  min-width: 4.5em;
+  color: var(--text-muted);
+}
+
+/* 引用块（严格使用 Plume 的 linear-gradient 左竖线，不使用 .cm-blockquote 避免双竖线） */
+.plume-scope .cm-quote {
+  margin: 0 var(--gutter-x);
+  border-left: 0;
+  padding: 5px 14px !important;
+  color: var(--quote-text);
+  background-color: var(--quote-bg);
+  background-image: linear-gradient(var(--quote-bar), var(--quote-bar));
+  background-size: var(--quote-bar-width) 100%;
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-clip: padding-box;
+  font-style: italic;
+}
+
+.plume-scope .cm-editor .cm-line.cm-quote.cm-quote-first {
+  padding-top: 9px !important;
+  border-top: 10px solid var(--bg);
+  border-top-right-radius: 6px;
+}
+
+.plume-scope .cm-editor .cm-line.cm-quote.cm-quote-last {
+  padding-bottom: 9px !important;
+  border-bottom: 10px solid var(--bg);
+  border-bottom-right-radius: 6px;
+}
+
+/* Callout 提示框（对齐 Plume markdown.css:467-506） */
+.plume-scope .cm-editor .cm-line.cm-callout {
+  margin: 0 var(--gutter-x);
+  --quote-bar: var(--callout);
+  font-style: normal;
+  color: var(--text);
+}
+.plume-scope .cm-editor .cm-line.cm-callout-note {
+  --callout: var(--callout-note, #3b6cf0);
+  background-color: color-mix(in srgb, var(--callout-note, #3b6cf0) 9%, transparent);
+}
+.plume-scope .cm-editor .cm-line.cm-callout-tip {
+  --callout: var(--callout-tip, #1a9b5c);
+  background-color: color-mix(in srgb, var(--callout-tip, #1a9b5c) 10%, transparent);
+}
+
+.plume-scope .cm-callout-label {
+  display: inline-block;
+  margin-right: 0.45em;
+  padding: 0.05em 0.4em;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--callout, var(--accent));
+  background: color-mix(in srgb, var(--callout, var(--accent)) 16%, transparent);
+  vertical-align: 0.08em;
+}
+
+/* 列表与任务列表 */
+.plume-scope .cm-line.cm-li {
+  padding-left: calc(var(--gutter-x) + 1.5em);
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.plume-scope .cm-bullet,
+.plume-scope .cm-ordered-num {
+  display: inline-block;
+  width: 1.5em;
+  margin-left: -1.5em;
+  padding-right: 0.4em;
+  text-align: right;
+  color: var(--list-marker, var(--accent));
+  font-weight: 600;
+  user-select: none;
+}
+
+.plume-scope .cm-task-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-right: 0.45em;
+  border: 1.5px solid var(--checkbox-border, var(--border-strong));
+  border-radius: 3px;
+  vertical-align: -2px;
+  font-size: 10px;
+  line-height: 1;
+  color: transparent;
+}
+
+.plume-scope .cm-task-box.is-checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.plume-scope .cm-task-done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* 代码块（带 Mac 圆点、语言角标、行号与双类名语法着色）
+   对齐 Plume markdown.css:601-602，在围栏内重绑定 --text-muted 与 --syn-name，
+   避免 Blubook 等「浅纸面 + 深色代码块」主题的标识符掉回深色正文墨色。 */
+.plume-scope .plume-code-block {
+  --text-muted: var(--fence-gutter, var(--_paper-text-muted));
+  --syn-name: var(--fence-text, var(--_paper-syn-name));
+  margin: 12px var(--gutter-x);
   background: var(--fence-bg, var(--code-bg));
   border: 1px solid var(--fence-border, var(--code-border, var(--border)));
-  border-radius: 6px;
-  overflow-x: auto;
+  border-radius: var(--fence-radius, 8px);
+  box-shadow: var(--fence-shadow, none);
+  overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: var(--code-font-size);
+  line-height: var(--code-line-height);
   color: var(--fence-text, var(--syn-name, var(--text)));
 }
 
-.doc-paper pre code {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  color: inherit;
+.plume-scope .plume-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px 4px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--fence-gutter, var(--text-faint));
+  user-select: none;
 }
 
-.syn-kw { color: var(--syn-keyword); }
-.syn-fn { color: var(--syn-func); }
-.syn-str { color: var(--syn-string); }
-.syn-num { color: var(--syn-const); }
-.syn-type { color: var(--syn-type); }
-.syn-op { color: var(--syn-op); }
-.syn-cm { color: var(--syn-comment); font-style: italic; }
-
-.doc-paper table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0 0;
-  font-size: 13.5px;
+.plume-scope .plume-mac-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
-.doc-paper th,
-.doc-paper td {
-  padding: 7px 11px;
+.plume-scope .plume-mac-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+.plume-scope .plume-mac-dots i:nth-child(1) { background: #ff5f56; }
+.plume-scope .plume-mac-dots i:nth-child(2) { background: #ffbd2e; }
+.plume-scope .plume-mac-dots i:nth-child(3) { background: #27c93f; }
+
+.plume-scope .plume-code-body {
+  padding: 4px 14px 12px 0;
+  overflow-x: auto;
+}
+
+.plume-scope .cm-code-line {
+  display: flex;
+  white-space: pre;
+  color: var(--fence-text, var(--syn-name, var(--text)));
+}
+
+.plume-scope .cm-code-ln {
+  flex: 0 0 38px;
+  padding-right: 12px;
+  text-align: right;
+  color: color-mix(in srgb, var(--fence-gutter, var(--text-faint)) 82%, transparent);
+  user-select: none;
+}
+
+.plume-scope .syn-kw { color: var(--syn-keyword); }
+.plume-scope .syn-fn { color: var(--syn-func); }
+.plume-scope .syn-str { color: var(--syn-string); }
+.plume-scope .syn-num { color: var(--syn-const); }
+.plume-scope .syn-type { color: var(--syn-type); }
+.plume-scope .syn-op { color: var(--syn-op); }
+.plume-scope .syn-name { color: var(--syn-name, var(--fence-text, var(--text))); }
+.plume-scope .syn-cm { color: var(--syn-comment); font-style: italic; }
+
+/* 表格（对齐 Plume markdown.css:1691-1739） */
+.plume-scope .cm-table-wrap {
+  margin: 12px var(--gutter-x);
+}
+
+.plume-scope .cm-table-scroll {
+  overflow-x: auto;
   border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.plume-scope .cm-table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92em;
+  line-height: 1.6;
+}
+
+.plume-scope .cm-table-wrap th,
+.plume-scope .cm-table-wrap td {
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  padding: 8px 13px;
   text-align: left;
 }
 
-.doc-paper th {
-  background: var(--table-head-bg);
-  color: var(--heading, var(--text));
+.plume-scope .cm-table-wrap th:last-child,
+.plume-scope .cm-table-wrap td:last-child {
+  border-right: none;
 }
 
-.doc-paper tr:nth-child(even) td {
+.plume-scope .cm-table-wrap tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.plume-scope .cm-table-wrap tbody tr:nth-child(even) td {
   background: var(--table-zebra, transparent);
+}
+
+.plume-scope .cm-table-wrap th {
+  background: var(--table-head-bg);
+  color: var(--heading, var(--text));
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+/* 分割线与脚注 */
+.plume-scope .cm-hr {
+  margin: 18px var(--gutter-x) 14px;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.plume-scope .cm-footnote {
+  margin: 8px var(--gutter-x) 0;
+  padding: 8px 12px;
+  border: 1px solid var(--footnote-border, var(--border));
+  border-radius: var(--radius-sm);
+  background: var(--footnote-bg, var(--bg-soft));
+  color: var(--footnote-text, var(--text-muted));
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.plume-scope .cm-fn-ref {
+  color: var(--accent);
+  font-size: 0.72em;
+  vertical-align: super;
+  margin-left: 1px;
+}
+
+/* 缩略图微缩模式尺寸微调（仍保留 var(--gutter-x) 契约） */
+.plume-thumb-stage {
+  --gutter-x: 28px;
+}
+
+.plume-thumb-stage .plume-topbar {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.plume-thumb-stage .plume-topbar-title {
+  font-size: 11px;
+}
+
+.plume-thumb-stage .plume-sidebar {
+  flex: 0 0 128px;
+  width: 128px;
+}
+
+.plume-thumb-stage .plume-sidebar-head {
+  padding: 10px 12px 4px;
+  font-size: 10px;
+}
+
+.plume-thumb-stage .plume-outline {
+  padding: 2px 6px 8px;
+  gap: 2px;
+}
+
+.plume-thumb-stage .plume-outline-item {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.plume-thumb-stage .plume-outline-item.is-h2 {
+  padding-left: 16px;
+}
+
+.plume-thumb-stage .plume-statusbar {
+  height: 22px;
+  font-size: 10px;
+  padding: 0 10px;
+}
+
+.plume-thumb-stage .plume-editor-pane {
+  overflow: hidden;
+}
+
+.plume-thumb-stage .cm-editor .cm-gutters,
+.plume-thumb-stage .cm-editor .cm-gutters.cm-gutters-before {
+  flex: 0 0 16px;
+  width: 16px;
+}
+
+.plume-thumb-stage .cm-content {
+  padding: 18px 0 16px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  max-width: none;
+}
+
+.plume-thumb-stage .cm-editor .cm-line.cm-h1 {
+  font-size: 1.9em;
+  padding-top: 0.1em;
+  padding-bottom: 0.28em;
+  margin-bottom: 0.35em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plume-thumb-stage .cm-editor .cm-line.cm-h2 {
+  font-size: 1.42em;
+  padding-top: 1.15em;
+  padding-bottom: 0.26em;
+}
+
+.plume-thumb-stage .cm-p {
+  padding-top: 0.2em;
+  padding-bottom: 0.35em;
+}
+
+.plume-thumb-stage .cm-editor .cm-line.cm-quote.cm-quote-first {
+  border-top-width: 8px;
+  padding-top: 7px !important;
+}
+
+.plume-thumb-stage .cm-editor .cm-line.cm-quote.cm-quote-last {
+  border-bottom-width: 8px;
+  padding-bottom: 7px !important;
+}
+
+.plume-thumb-stage .plume-code-block {
+  margin-top: 6px;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.plume-thumb-stage .plume-code-bar {
+  padding: 5px 10px 2px;
+}
+
+.plume-thumb-stage .plume-code-body {
+  padding: 2px 10px 9px 0;
+}
+
+.plume-thumb-stage .cm-code-ln {
+  flex: 0 0 30px;
+  padding-right: 9px;
 }
 
 .modal-foot {
@@ -656,8 +1570,15 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 18px;
   }
-  .doc-paper {
-    padding: 26px 22px 32px;
+  .plume-sidebar {
+    display: none;
+  }
+  .plume-scope {
+    --gutter-x: 20px;
+  }
+  .modal-card {
+    height: calc(100vh - 24px);
+    max-height: calc(100vh - 24px);
   }
 }
 

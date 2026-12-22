@@ -6,6 +6,7 @@
   <title>Plume — Themes</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./themes-preview.css" />
   <style id="live-theme-style"></style>
 </head>
 <body>
@@ -66,10 +67,21 @@
           <button type="button" class="close-btn" id="pv-close" aria-label="关闭">×</button>
         </div>
       </div>
-      <div class="modal-body">
-        <div id="pv-stage" class="doc-stage">
-          <article class="doc-paper" id="pv-article"></article>
+      <div class="modal-subbar" aria-label="预览选项">
+        <span class="modal-subbar-label">实时预览</span>
+        <div class="modal-controls">
+          <button type="button" class="ctrl-chip is-active" id="pv-toggle-sidebar" aria-pressed="true" title="显示或隐藏大纲侧栏">侧栏</button>
+          <div class="ctrl-seg" id="pv-heading-style" role="group" aria-label="标题样式">
+            <button type="button" class="ctrl-seg-btn is-active" data-style="default" aria-pressed="true">默认</button>
+            <button type="button" class="ctrl-seg-btn" data-style="underline" aria-pressed="false">下划线</button>
+            <button type="button" class="ctrl-seg-btn" data-style="bar" aria-pressed="false">色条</button>
+            <button type="button" class="ctrl-seg-btn" data-style="pill" aria-pressed="false">色块</button>
+            <button type="button" class="ctrl-seg-btn" data-style="editorial" aria-pressed="false">报刊</button>
+          </div>
         </div>
+      </div>
+      <div class="modal-body">
+        <div id="pv-stage" class="plume-scope plume-modal-stage" data-heading-style="default"></div>
       </div>
       <div class="modal-foot">
         在 Plume 客户端「主题 → 在线主题库」中可直接一键安装，或将下载的 <code>.css</code> 放入主题文件夹。

@@ -5,6 +5,7 @@ import {
   REGISTRY_FILE,
   SITE_DIR,
   THEMES_DIR,
+  buildThemesPreviewBundle,
   loadAndValidateThemes,
 } from './lib.mjs';
 
@@ -78,8 +79,12 @@ for (const theme of enrichedThemes) {
   fs.copyFileSync(path.join(THEMES_DIR, name), path.join(DIST_DIR, 'themes', name));
 }
 
+const previewBundle = buildThemesPreviewBundle(enrichedThemes, THEMES_DIR);
+const previewBundleBytes = Buffer.byteLength(previewBundle, 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'themes-preview.css'), previewBundle, 'utf8');
+
 const lightCount = enrichedThemes.filter((t) => !t.dark).length;
 const darkCount = enrichedThemes.filter((t) => t.dark).length;
 console.log(
-  `[build] OK — wrote registry.json and dist/ (${enrichedThemes.length} themes: ${lightCount} light, ${darkCount} dark).`,
+  `[build] OK — wrote registry.json and dist/ (${enrichedThemes.length} themes: ${lightCount} light, ${darkCount} dark; themes-preview.css: ${(previewBundleBytes / 1024).toFixed(1)} KB).`,
 );
