@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repo": "LeftAndBlue/plume-themes",
   "galleryUrl": "https://leftandblue.github.io/plume-themes/",
-  "generatedAt": "2026-12-22T02:00:07.612Z",
+  "generatedAt": "2026-12-23T08:21:27.125Z",
   "themes": [
     {
       "id": "academic-serif",
@@ -53,7 +53,7 @@
         "serif": true,
         "h1Align": "center"
       },
-      "downloads": 2
+      "downloads": 6
     },
     {
       "id": "blubook",
@@ -105,7 +105,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 9
     },
     {
       "id": "catppuccin-latte",
@@ -156,7 +156,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 5
     },
     {
       "id": "everforest-light",
@@ -207,7 +207,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 5
     },
     {
       "id": "ink-wash",
@@ -258,7 +258,7 @@
         "serif": true,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 5
     },
     {
       "id": "notion-clean",
@@ -464,7 +464,7 @@
         "serif": true,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 2
     },
     {
       "id": "wechat-emerald",
@@ -515,7 +515,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 3
     },
     {
       "id": "catppuccin-mocha",
@@ -668,7 +668,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 3
     },
     {
       "id": "drake-ayu",
@@ -720,7 +720,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 3
     },
     {
       "id": "everforest-dark",
