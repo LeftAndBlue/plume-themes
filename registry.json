@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repo": "LeftAndBlue/plume-themes",
   "galleryUrl": "https://leftandblue.github.io/plume-themes/",
-  "generatedAt": "2026-12-23T08:21:27.125Z",
+  "generatedAt": "2026-12-24T08:18:56.747Z",
   "themes": [
     {
       "id": "academic-serif",
@@ -207,7 +207,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 5
+      "downloads": 8
     },
     {
       "id": "ink-wash",
@@ -720,7 +720,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 3
+      "downloads": 6
     },
     {
       "id": "everforest-dark",
@@ -926,7 +926,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 3
     },
     {
       "id": "rose-pine",
