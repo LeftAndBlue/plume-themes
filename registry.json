@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repo": "LeftAndBlue/plume-themes",
   "galleryUrl": "https://leftandblue.github.io/plume-themes/",
-  "generatedAt": "2026-12-24T08:18:56.747Z",
+  "generatedAt": "2026-12-26T08:11:18.472Z",
   "themes": [
     {
       "id": "academic-serif",
@@ -53,7 +53,7 @@
         "serif": true,
         "h1Align": "center"
       },
-      "downloads": 6
+      "downloads": 9
     },
     {
       "id": "blubook",
