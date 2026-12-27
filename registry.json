@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repo": "LeftAndBlue/plume-themes",
   "galleryUrl": "https://leftandblue.github.io/plume-themes/",
-  "generatedAt": "2026-12-26T08:11:18.472Z",
+  "generatedAt": "2026-12-27T08:12:53.682Z",
   "themes": [
     {
       "id": "academic-serif",
@@ -361,7 +361,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 0
+      "downloads": 2
     },
     {
       "id": "purple",
@@ -566,7 +566,7 @@
         "serif": false,
         "h1Align": "left"
       },
-      "downloads": 3
+      "downloads": 5
     },
     {
       "id": "cyber-ink",
